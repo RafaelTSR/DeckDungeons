@@ -17,6 +17,6 @@ public class EfeitoAplicarBuff implements Efeito {
     @Override
     public void aplicar(Ator usuario, Ator alvo, Carta carta) {
         // ALTERAÇÃO: cria um buff independente a cada aplicação.
-        alvo.adicionarBuff(fabrica.get());
+        alvo.adicionarBuff(fabrica.get(), carta);
     }
 }

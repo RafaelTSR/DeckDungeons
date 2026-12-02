@@ -27,9 +27,15 @@ public class BuffAtributo implements Buff {
     }
 
     @Override
-    public void aoIniciarTurno(Ator dono) {
+    public void aoFinalizarTurno(Ator dono) {
         turnosRestantes--;
     }
+
+    // ALTERAÇÃO: renova somente a duração; não acumula bônus nem recupera usos.
+    @Override
+    public void renovarDuracao(int turnos) { turnosRestantes = turnos; }
+    @Override
+    public int getTurnosRestantes() { return turnosRestantes; }
 
     @Override
     public boolean ativo() {

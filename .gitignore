@@ -1,0 +1,4 @@
+out/
+*.class
+ranking.csv
+fontes.tmp

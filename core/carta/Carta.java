@@ -14,6 +14,8 @@ public class Carta {
     private final Atributo atributo;   // pode ser null
     // ALTERAÇÃO: removido bonusCarta; os valores ficam nos efeitos.
     private final List<Efeito> efeitos;
+    private final TipoAlvo tipoAlvo;
+    private final TipoResolucao tipoResolucao;
 
     private Carta(Builder b) {
         this.id = b.id;
@@ -21,9 +23,13 @@ public class Carta {
         this.tipoCarta = b.tipoCarta;
         this.custoPA = b.custoPA;
         this.atributo = b.atributo;
+        this.tipoAlvo = java.util.Objects.requireNonNull(b.tipoAlvo, "alvo");
+        this.tipoResolucao = java.util.Objects.requireNonNull(b.tipoResolucao, "resolucao");
         this.efeitos = List.copyOf(b.efeitos);   // cópia imutável
     }
 
+    public TipoAlvo getTipoAlvo() { return tipoAlvo; }
+    public TipoResolucao getTipoResolucao() { return tipoResolucao; }
     public int getId() { return id; }
     public String getNome() { return nome; }
     public TipoCarta getTipoCarta() { return tipoCarta; }
@@ -38,6 +44,10 @@ public class Carta {
         private final TipoCarta tipoCarta;
         private final int custoPA;
         private Atributo atributo;
+        private TipoAlvo tipoAlvo;
+        private TipoResolucao tipoResolucao;
+        public Builder alvo(TipoAlvo t) { tipoAlvo = t; return this; }
+        public Builder resolucao(TipoResolucao t) { tipoResolucao = t; return this; }
         private final List<Efeito> efeitos = new ArrayList<>();
 
         public Builder(int id, String nome, TipoCarta tipoCarta, int custoPA) {

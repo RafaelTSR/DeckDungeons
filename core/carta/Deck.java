@@ -35,6 +35,9 @@ public class Deck {
         return deck.remove(i);
     }
 
+    // MESCLA: retorno explícito do cemitério, sem reciclagem automática.
+    public void devolver(Carta carta) { if (deck.size() >= LIMITE) throw new IllegalStateException("Deck cheio"); adicionar(carta); }
+    public List<Carta> getCartas() { return List.copyOf(deck); }
     public boolean estaVazio(){
         return deck.isEmpty();
     }

@@ -11,13 +11,16 @@ public class EfeitoDanoPorTurno implements Efeito {
     private final int turnos;
 
     public EfeitoDanoPorTurno(Dados dano, TipoDano tipoDano, int turnos) {
-        this.dano = dano;
-        this.tipoDano = tipoDano;
+        if (turnos <= 0) throw new IllegalArgumentException("Turnos devem ser positivos");
+        this.dano = java.util.Objects.requireNonNull(dano);
+        this.tipoDano = java.util.Objects.requireNonNull(tipoDano);
         this.turnos = turnos;
     }
 
     @Override
     public void aplicar(Ator usuario, Ator alvo, Carta carta) {
-        alvo.adicionarBuff(new BuffDanoPorTurno(dano, tipoDano, turnos));
+        alvo.adicionarBuff(new BuffDanoPorTurno(dano, tipoDano, turnos, usuario), carta);
     }
+    // ALTERAÇÃO: descrição para o terminal, sem rolar dados.
+    @Override public String descrever(Ator usuario, Carta carta) { return "Dano contínuo: " + dano + " | TipoDano: " + tipoDano + " | " + turnos + " turnos"; }
 }

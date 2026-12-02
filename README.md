@@ -1,86 +1,39 @@
-# ProjetoGame — Roguelike de Cartas e Dados
+# ProjetoGame / Deck Dungeons — versão mesclada
 
-Roguelike de turnos em Java, inspirado em **D&D 5e** e **Baldur's Gate 3**. Uma dupla de heróis sobe uma torre de 10 andares (10 salas por andar, cada sala é uma batalha). O combate usa **cartas** (deck de até 30 por herói) e **dados** (d20 para acertar, dados de dano por efeito).
+Roguelike de cartas e dados em Java, para dois jogadores no console. Esta versão une o núcleo atual do GitHub (`ProjetoGame.zip`) ao combate e demais sistemas de `DeckDungeonsVini.zip`.
 
-> Trabalho universitário em dupla. Projeto em desenvolvimento: ainda não há luta jogável.
+## Executar
 
-## Ideias centrais
+Requer JDK 17 ou superior. Compilado e testado com JDK 21, usando `--release 17`. Não precisa de bibliotecas externas. Abra a pasta que contém `core/` e `jogo/` no VS Code e execute `core/Main.java`, ou use um dos comandos abaixo.
 
-- Regras de D&D: atributos, modificadores, CA, crítico e dano por tipo.
-- Pontos de ação (PA) acumuláveis e deck que não se recicla durante o andar.
-- Dois heróis ativos, cada um com deck, mão e PA próprios.
-- Dificuldade crescente por andar.
+Windows PowerShell:
 
-## Estado atual
-
-| Área | Status |
-|---|---|
-| Atributos e dados | Feito |
-| Cartas (Builder, catálogo, deck, mão) | Feito / em andamento |
-| Efeitos (dano, cura, buff de CA, dano por turno) | Feito |
-| Heróis (Guerreiro, Mago, Clérigo) | Em andamento |
-| Buffs vivos nos atores | Código definido, falta integrar com turnos |
-| Pontos de ação, resolvedor de ações | A fazer |
-| Batalha, turnos, iniciativa, salvaguarda | Em andamento |
-| Vilões, bosses, torre, níveis, loot | A fazer |
-| Interface | A fazer (console primeiro) |
-
-Próximo marco: **primeira luta de teste 1x1 no console**.
-
-## Estrutura
-
-```
-ProjetoGame/
-└── core/
-    ├── atores/       Ator, Heroi, Vilao e os heróis (aventureiros/)
-    ├── carta/        Carta, Builder, CatalogoCartas, Deck, Mao, enums
-    ├── dado/         Dados
-    ├── efeitos/      Efeito, buffs e implementações
-    └── stats/        Atributo, Atributos
+```powershell
+javac --release 17 -encoding UTF-8 -d out (Get-ChildItem core,jogo,testes -Recurse -Filter *.java | ForEach-Object FullName)
+java -cp out core.Main
 ```
 
-Todos os `package` começam com `core.` (ex.: `package core.carta;`). A raiz do projeto é `ProjetoGame/`.
+Linux/macOS:
 
-## Como rodar
-
-Requisitos: JDK 17 ou superior e VS Code com o *Extension Pack for Java*.
-
-1. Abra a pasta `ProjetoGame` no VS Code (File → Open Folder).
-2. Se aparecerem erros de pacote que não somem, rode `Ctrl+Shift+P` → **Java: Clean Java Language Server Workspace**.
-3. Execute a classe de teste (com `main`) pelo botão **Run** do VS Code.
-
-Por ora não há uma classe principal do jogo; os testes são feitos com um `main` de rascunho.
-
-## Exemplo: criando uma carta
-
-```java
-Carta CORTE_PODEROSO = new Carta.Builder(8, "Corte Poderoso", TipoCarta.TECNICA, 3)
-        .atributo(Atributo.FORCA)
-        .efeito(new EfeitoDano(new Dados(2, 8), TipoDano.CORTANTE))
-        .build();
+```bash
+javac --release 17 -encoding UTF-8 -d out $(find core jogo testes -name '*.java')
+java -cp out core.Main
 ```
 
-E um herói montando o deck:
+Scripts: `run.bat` (Windows), `bash run.sh` (Linux/macOS). Aceitam os argumentos do Main. Ex.: `bash run.sh 8` inicia na sala 8; `bash run.sh --auto` testa uma partida automática com Guerreiro e Clérigo. `java -cp out testes.TesteMescla` executa as verificações com semente fixa.
 
-```java
-deck.adicionar(CatalogoCartas.ESPADA_LONGA, 4);
-```
+## Regras nesta versão
 
-## Documentação
+- Dois personagens distintos; três opções. Cada herói tem 30 cartas permanentes e mão de até 5. Completa a mão no início do turno.
+- 5 PA iniciais, +5 nos turnos seguintes, teto 10. Carta jogada vai ao cemitério, inclusive arma. Compra de cartas, descanso e Relembrar são exceções explícitas à circulação normal.
+- Ataques: d20 + modificador da carta contra CA. 20 natural acerta e dobra dados, 1 natural erra. Salvaguarda: d20 + modificador do alvo contra CD 8 + modificador de quem usa; dano pela metade quando resiste nas duas cartas existentes de área. Sem proficiência numérica nesta versão. Salvaguardas favorecidas de Vini dão vantagem.
+- Iniciativa por valor de Destreza, desempate por d20, fixa por batalha.
+- Buffs comuns avançam no fim do turno de quem os recebeu, sem descontar no próprio turno de aplicação ou renovação. Dano contínuo age e desconta no início. Mesma carta/tipo renova duração sem acumular. Condições com usos podem expirar antes. O console mostra os contadores. Buffs não atravessam batalhas.
+- Sala 5: descanso; sala 8: evento; sala 10: boss. Um andar implementado. Ataque de reserva provisório quando mão e deck estão vazios.
 
-- **GDD**: regras e design do jogo (versão 0.4).
-- **[ARQUITETURA.md](ARQUITETURA.md)**: classes, decisões técnicas e pendências.
-
-## Fluxo de trabalho
-
-- Tarefas como *issues* no GitHub, com branches por funcionalidade.
-- Rafael: cartas, efeitos, buffs, heróis e vilões.
-- Vinicius: turnos, jogadas, iniciativa e salvaguarda.
-- Dados: iniciado pelo Vinicius e aprimorado pelos dois.
-- Combinar quem altera `Ator` e `Heroi` para evitar conflitos.
+Veja [MESCLA.md](MESCLA.md) para conflitos, escolhas de integração e limitações; [ARQUITETURA.md](ARQUITETURA.md) para a estrutura atual. O GDD original foi preservado como referência histórica, não atualizado silenciosamente. Os READMEs originais estão em `docs/`.
 
 ## Autores
 
 - Rafael (RafaelITSR)
-- Vinicius Xavier(Vinix7341).
- 
+- Vinicius Xavier (Vinix7341)

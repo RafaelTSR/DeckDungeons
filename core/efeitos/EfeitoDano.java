@@ -1,41 +1,67 @@
 package core.efeitos;
 
 import core.atores.Ator;
-import core.dado.Dados;
-import core.carta.TipoDano;
 import core.carta.Carta;
+import core.carta.TipoDano;
+import core.dado.Dados;
+import core.stats.Atributo;
 
 public class EfeitoDano implements Efeito {
     private final Dados dados;
     private final TipoDano tipoDano;
+    private final Atributo atributo;
+    private final int ataques;
+    private final Dados dadosExtra;
+    private final boolean usarAtributoCarta;
 
-    public EfeitoDano(Dados dados, TipoDano tipoDano) {
+    public EfeitoDano(Dados dados, TipoDano tipoDano, Atributo atributo, int ataques, Dados dadosExtra) {
+        this(dados, tipoDano, atributo, ataques, dadosExtra, false);
+    }
+    private EfeitoDano(Dados dados, TipoDano tipoDano, Atributo atributo, int ataques, Dados dadosExtra, boolean usarAtributoCarta) {
+        if (ataques <= 0) throw new IllegalArgumentException("Quantidade de ataques deve ser positiva");
+        java.util.Objects.requireNonNull(dados); java.util.Objects.requireNonNull(tipoDano);
+        this.usarAtributoCarta = usarAtributoCarta;
         this.dados = dados;
         this.tipoDano = tipoDano;
+        this.atributo = atributo;
+        this.ataques = ataques;
+        this.dadosExtra = dadosExtra;
     }
 
+    public EfeitoDano(Dados dados, TipoDano tipoDano, Atributo atributo, int ataques) {
+        this(dados, tipoDano, atributo, ataques, null);
+    }
+
+    public EfeitoDano(Dados dados, TipoDano tipoDano, Atributo atributo) {
+        this(dados, tipoDano, atributo, 1);
+    }
+
+    public EfeitoDano(Dados dados, TipoDano tipoDano) { this(dados, tipoDano, null, 1, null, true); }
+    public int getAtaques() { return ataques; }
     @Override
     public void aplicar(Ator usuario, Ator alvo, Carta carta) {
-        // O alvo vai receber o dado da carta
-        // ALTERAÇÃO: cartas sem atributo usam somente o valor dos dados.
-        int dano = dados.rolar();
-        if (carta.getAtributo() != null) {
-            dano += usuario.getAtributos().modificador(carta.getAtributo());
-        }
-        alvo.receberDano(dano , tipoDano);
-
-        //O Alvo vai receber danos adicionais de Buff
-        for (Buff b : usuario.getBuffs()){
-            TipoDano tipoExtra = b.tipoDanoAdicional();
-            // ALTERAÇÃO: ignora buff gasto OU sem tipo de dano adicional.
-            if (!b.ativo() || tipoExtra == null) {
-                continue;
-            }
-            int danoExtra = b.bonusAoCausarDano();
-            alvo.receberDano(danoExtra, tipoExtra);
-        }
+        aplicarAcerto(usuario, alvo, carta, false, 0);
+        usuario.aplicarDanoExtra(alvo, false);
+    }
+    // MESCLA: resolvedor rola acerto; efeito calcula apenas dano de um acerto.
+    public void aplicarAcerto(Ator usuario, Ator alvo, Carta carta, boolean critico, int bonusMagia) {
+        int dano = dados.rolar() + (critico ? dados.rolar() : 0) + bonusMagia;
+        if (dadosExtra != null) dano += dadosExtra.rolar() + (critico ? dadosExtra.rolar() : 0);
+        Atributo a = usarAtributoCarta ? carta.getAtributo() : atributo;
+        if (a != null) dano += usuario.getAtributos().modificador(a);
+        int antes = alvo.getVida();
+        alvo.receberDano(dano, tipoDano);
+        usuario.registrarDanoCausado(antes - alvo.getVida());
+        System.out.println("Dano " + tipoDano + ": " + (antes - alvo.getVida()) + " PV");
     }
 
-    public Dados getDados() { return dados; }
-    public TipoDano getTipoDano() { return tipoDano; }
+    public Dados getDados() { 
+        return dados; 
+    }
+    
+    public TipoDano getTipoDano() { 
+        return tipoDano; 
+    }
+    // ALTERAÇÃO: descrição para o terminal, sem rolar dados.
+    @Override public String descrever(Ator usuario, Carta carta) { Atributo a = usarAtributoCarta ? carta.getAtributo() : atributo; return "Dano: " + (ataques > 1 ? ataques + " ataques de " : "") + dados + (dadosExtra != null ? " + " + dadosExtra : "") + core.carta.DescricaoCarta.mod(usuario,a) + " | TipoDano: " + tipoDano; }
 }

@@ -14,6 +14,11 @@ public class Mao {
         }
     }
 
+    // MESCLA: compras adicionais respeitam o limite de cinco.
+    public boolean comprar(Deck deck) { if (mao.size() >= LIMITE || deck.estaVazio()) return false; return adicionar(deck.comprar()); }
+    public void comprar(Deck deck, int quantidade) { for(int i=0;i<quantidade;i++) if (!comprar(deck)) break; }
+    public boolean adicionar(Carta carta) { java.util.Objects.requireNonNull(carta); if (mao.size() >= LIMITE) return false; return mao.add(carta); }
+    public List<Carta> retirarTodas() { List<Carta> copia = List.copyOf(mao); mao.clear(); return copia; }
     //Remove da mão
     public boolean usar(Carta carta){
         return mao.remove(carta);

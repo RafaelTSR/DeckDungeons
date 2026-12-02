@@ -5,6 +5,8 @@ import java.util.Random;
 public class Dados {
     private static final Random random = new Random();
 
+    // MESCLA: permite reproduzir testes sem alterar as regras de rolagem.
+    public static void definirSemente(long semente) { random.setSeed(semente); }
     private final int quantidade;
     private final int lados;
 
@@ -19,6 +21,8 @@ public class Dados {
 
     public int getQuantidade() { return quantidade; }
     public int getLados() { return lados; }
+
+    @Override public String toString() { return quantidade + "d" + lados; }
 
     public int rolar() {
         int total = 0;
