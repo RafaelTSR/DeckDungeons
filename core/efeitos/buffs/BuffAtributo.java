@@ -1,7 +1,9 @@
-package core.efeitos;
+package core.efeitos.buffs;
 
 import core.atores.Ator;
 import core.stats.Atributo;
+
+// Soma bônus ao atributo ao entrar e desfaz o mesmo bônus ao expirar.
 
 public class BuffAtributo implements Buff {
     private final Atributo atributo;
@@ -11,8 +13,8 @@ public class BuffAtributo implements Buff {
     public BuffAtributo(Atributo atributo, int valor, int turnos) {
         this.atributo = atributo;
         this.valor = valor;
-        // ALTERAÇÃO: duração inicial precisa ser positiva.
-        if (turnos <= 0) throw new IllegalArgumentException("Turnos devem ser positivos");
+        if (turnos <= 0) 
+            throw new IllegalArgumentException("Turnos devem ser positivos");
         this.turnosRestantes = turnos;
     }
 
@@ -31,7 +33,6 @@ public class BuffAtributo implements Buff {
         turnosRestantes--;
     }
 
-    // ALTERAÇÃO: renova somente a duração; não acumula bônus nem recupera usos.
     @Override
     public void renovarDuracao(int turnos) { turnosRestantes = turnos; }
     @Override

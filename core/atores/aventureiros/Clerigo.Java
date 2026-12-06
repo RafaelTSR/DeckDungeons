@@ -5,6 +5,7 @@ import core.carta.CatalogoCartas;
 import core.stats.Atributo;
 import core.stats.Atributos;
 
+//Personagem jogável focado em Sabedoria, Cura e Proteção
 public final class Clerigo extends Jogador {
     public Clerigo() {
         super("Pedro - O curandeiro", 12, new Atributos(12, 10, 12, 10, 18, 12));

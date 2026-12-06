@@ -1,8 +1,9 @@
-package core.efeitos;
+package core.efeitos.imediatos;
 
 import core.atores.Ator;
 import core.atores.Heroi;
 import core.carta.Carta;
+import core.efeitos.Efeito;
 
 public class EfeitoComprar implements Efeito {
     private final int quantidade;

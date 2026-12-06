@@ -4,6 +4,8 @@ import core.atores.inimigos.Inimigo;
 import core.carta.*;
 import core.dado.*;
 import core.efeitos.*;
+import core.efeitos.condicoes.TipoCondicao;
+import core.efeitos.imediatos.EfeitoDano;
 
 // MESCLA: valida alvo, resolve a rolagem e só então aplica efeitos.
 public final class ResolvedorAcao {

@@ -5,13 +5,11 @@ import java.util.Random;
 public class Dados {
     private static final Random random = new Random();
 
-    // MESCLA: permite reproduzir testes sem alterar as regras de rolagem.
     public static void definirSemente(long semente) { random.setSeed(semente); }
     private final int quantidade;
     private final int lados;
 
     public Dados(int quantidade, int lados) {
-        // ALTERAÇÃO: quantidade e lados devem ser positivos.
         if (quantidade <= 0 || lados <= 0) {
             throw new IllegalArgumentException("Quantidade e lados devem ser positivos");
         }
@@ -33,8 +31,8 @@ public class Dados {
     }
 
     public static int rolar(int lados) {
-        // ALTERAÇÃO: valida também a rolagem estática.
-        if (lados <= 0) throw new IllegalArgumentException("Lados devem ser positivos");
+        if (lados <= 0) 
+            throw new IllegalArgumentException("Lados devem ser positivos");
         return random.nextInt(lados) + 1;
     }
 }

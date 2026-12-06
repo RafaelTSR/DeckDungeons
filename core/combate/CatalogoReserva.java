@@ -1,7 +1,7 @@
 package core.combate;
 import core.carta.*;
 import core.dado.Dados;
-import core.efeitos.EfeitoDano;
+import core.efeitos.imediatos.EfeitoDano;
 import core.stats.Atributo;
 // MESCLA: reserva provisória para não travar quando todas as cartas forem gastas.
 final class CatalogoReserva {

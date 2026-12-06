@@ -5,6 +5,8 @@ import core.dado.Dados;
 
 import java.util.ArrayList;
 
+//Contrato do fluxo de jogo usado pela implementação DeckDungeons.
+
 public interface Jogo {
     ArrayList<Jogador> iniciarJogo();
 

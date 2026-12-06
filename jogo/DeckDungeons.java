@@ -16,6 +16,9 @@ import core.util.Som;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Coordena seleção de personagens, salas, recompensas, XP e resultado da campanha.
+ */
 public class DeckDungeons implements Jogo {
     private static final int NUMERO_DE_JOGADORES = 2;
     private static final int NUMERO_DE_PERSONAGENS = 3; //Tem que lembrar de mudar se adicionar mais personagens
@@ -26,7 +29,7 @@ public class DeckDungeons implements Jogo {
     private boolean andarConcluido = false;
 
     @Override
-    public ArrayList<Jogador> iniciarJogo() { 
+    public ArrayList<Jogador> iniciarJogo() {
         System.out.println("        DECK DUNGEONS");
         System.out.println("==============================");
         System.out.println("Bem-vindos, aventureiros! Dois jogadores, uma masmorra.");
@@ -53,7 +56,8 @@ public class DeckDungeons implements Jogo {
         for (int n = 1; n <= NUMERO_DE_JOGADORES; n++) {
             Jogador escolhido = null;
             while (escolhido == null) {
-                int id = Entrada.lerInteiro("\nJogador " + n + ", escolha seu personagem (1-" + NUMERO_DE_PERSONAGENS + "): ", 1, NUMERO_DE_PERSONAGENS);
+                int id = Entrada.lerInteiro("\nJogador " + n + ", escolha seu personagem (1-"
+                        + NUMERO_DE_PERSONAGENS + "): ", 1, NUMERO_DE_PERSONAGENS);
                 if (Jogador.setPersonagem(id)) {
                     escolhido = criarPersonagem(id);
                 } else {
@@ -69,7 +73,8 @@ public class DeckDungeons implements Jogo {
     @Override
     public void jogarTurno(Jogador jogador) {
         combate.iniciarTurnoDe(jogador);
-        if (jogador.estaVivo() && !combate.terminou()) combate.turnoDoJogador(jogador);
+        if (jogador.estaVivo() && !combate.terminou())
+            combate.turnoDoJogador(jogador);
     }
 
     //Tem que mexer quando fizer mais andares
@@ -81,8 +86,10 @@ public class DeckDungeons implements Jogo {
     // MESCLA: modo de teste sem entrada interativa.
     public void jogarAutomatico() {
         jogadores = new ArrayList<>(List.of(new Guerreiro(), new Clerigo()));
-        salaAtual = 0; andarConcluido = false;
-        for (Jogador j : jogadores) j.comprarMaoInicial();
+        salaAtual = 0;
+        andarConcluido = false;
+        for (Jogador j : jogadores)
+            j.comprarMaoInicial();
         jogarAndar(Andar.andar1(), true, 1);
         finalizar();
     }
@@ -109,11 +116,14 @@ public class DeckDungeons implements Jogo {
         List<Sala> salas = andar.getSalas();
 
         for (Sala sala : salas) {
-            if (sala.getNumero() < salaInicial) continue;
-            if (jogoAcabou()) break;
+            if (sala.getNumero() < salaInicial)
+                continue;
+            if (jogoAcabou())
+                break;
             salaAtual = sala.getNumero();
             System.out.println("\n##############################");
-            System.out.println("   SALA " + sala.getNumero() + " de " + andar.getTotalDeSalas() + (sala.getTipo() == TipoSala.MINI_BOSS ? "  (MINI BOSS)" : "") + (sala.getTipo() == TipoSala.BOSS ? "  (BOSS)" : ""));
+            System.out.println("   SALA " + sala.getNumero() + " de " + andar.getTotalDeSalas()
+                    + (sala.getTipo() == TipoSala.MINI_BOSS ? "  (MINI BOSS)" : "") + (sala.getTipo() == TipoSala.BOSS ? "  (BOSS)" : ""));
             System.out.println("##############################");
 
             if (sala.getTipo() == TipoSala.EVENTO) {
@@ -122,7 +132,8 @@ public class DeckDungeons implements Jogo {
             }
 
             boolean venceram = jogarSalaDeCombate(sala, automatico);
-            if (!venceram) break;
+            if (!venceram)
+                break;
 
             if (sala.getTipo() == TipoSala.MINI_BOSS) {
                 descansoCurto();
@@ -177,7 +188,8 @@ public class DeckDungeons implements Jogo {
         Jogador lider = null;
         boolean empate = false;
         for (Jogador j : jogadores) {
-            System.out.println(j.getNome() + ": " + j.getPontos() + " pontos (dano " + j.getDanoCausado() + " + cura " + j.getCuraFeita() + ")");
+            System.out.println(j.getNome() + ": " + j.getPontos() + " pontos (dano " + j.getDanoCausado()
+                    + " + cura " + j.getCuraFeita() + ")");
             if (lider == null || j.getPontos() > lider.getPontos()) {
                 lider = j;
                 empate = false;
@@ -203,7 +215,8 @@ public class DeckDungeons implements Jogo {
 
         System.out.println();
         for (Jogador j : jogadores) {
-            System.out.println(j.getNome() + " | nível " + j.getNivel() + " | XP " + j.getXp() + " | PV " + j.getVida() + "/" + j.getVidaMaxima());
+            System.out.println(j.getNome() + " | nível " + j.getNivel() + " | XP " + j.getXp()
+                    + " | PV " + j.getVida() + "/" + j.getVidaMaxima());
         }
 
         Jogador destaque = pontuacao();
@@ -221,9 +234,11 @@ public class DeckDungeons implements Jogo {
     }
 
     private boolean todosCaidos() {
-        if (jogadores.isEmpty()) return false;
+        if (jogadores.isEmpty())
+            return false;
         for (Jogador j : jogadores) {
-            if (j.estaVivo()) return false;
+            if (j.estaVivo())
+                return false;
         }
         return true;
     }

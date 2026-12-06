@@ -1,9 +1,10 @@
-package core.efeitos;
+package core.efeitos.imediatos;
 
 import core.atores.Ator;
 import core.atores.Heroi;
 import core.carta.Carta;
 import core.dado.Dados;
+import core.efeitos.Efeito;
 import core.stats.Atributo;
 
 public class EfeitoCura implements Efeito {

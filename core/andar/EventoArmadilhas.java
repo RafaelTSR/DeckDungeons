@@ -45,7 +45,8 @@ public class EventoArmadilhas {
         System.out.println("pisos falsos, lâminas e uma porta de pedra selada.");
 
         for (Heroi jogador : jogadores) {
-            if (!jogador.estaVivo()) continue;   // quem caiu não participa
+            if (!jogador.estaVivo()) 
+                continue;   // quem caiu não participa
             tentar(jogador, automatico);
         }
     }

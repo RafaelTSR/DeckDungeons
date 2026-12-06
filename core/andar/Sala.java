@@ -2,6 +2,7 @@ package core.andar;
 
 import core.atores.inimigos.Inimigo;
 
+// 
 public class Sala {
     private final int numero;
     private final TipoSala tipo;

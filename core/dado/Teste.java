@@ -1,7 +1,7 @@
 package core.dado;
 
 import core.atores.Ator;
-import core.efeitos.TipoCondicao;
+import core.efeitos.condicoes.TipoCondicao;
 import core.stats.Atributo;
 
 public class Teste {

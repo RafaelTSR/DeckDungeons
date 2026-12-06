@@ -1,6 +1,8 @@
-package core.efeitos;
+package core.efeitos.buffs;
 
 import core.atores.Ator;
+
+// Estado temporário que contribui para a CA enquanto ativo.
 
 public class BuffCA implements Buff {
     private final int valor;
@@ -8,8 +10,8 @@ public class BuffCA implements Buff {
 
     public BuffCA(int valor, int turnos) {
         this.valor = valor;
-        // ALTERAÇÃO: duração inicial precisa ser positiva.
-        if (turnos <= 0) throw new IllegalArgumentException("Turnos devem ser positivos");
+        if (turnos <= 0) 
+            throw new IllegalArgumentException("Turnos devem ser positivos");
         this.turnosRestantes = turnos;
     }
 
@@ -23,7 +25,7 @@ public class BuffCA implements Buff {
         turnosRestantes--;
     }
 
-    // ALTERAÇÃO: renova somente a duração; não acumula bônus nem recupera usos.
+    
     @Override
     public void renovarDuracao(int turnos) { turnosRestantes = turnos; }
     @Override

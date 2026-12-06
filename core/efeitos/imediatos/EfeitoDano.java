@@ -1,9 +1,10 @@
-package core.efeitos;
+package core.efeitos.imediatos;
 
 import core.atores.Ator;
 import core.carta.Carta;
 import core.carta.TipoDano;
 import core.dado.Dados;
+import core.efeitos.Efeito;
 import core.stats.Atributo;
 
 public class EfeitoDano implements Efeito {

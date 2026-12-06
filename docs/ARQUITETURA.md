@@ -7,7 +7,11 @@ core/
   carta/           Carta, CatalogoCartas, Deck, Mao, Cemiterio, enums
   combate/         Combate, Iniciativa, ResolvedorAcao, CatalogoReserva
   dado/            Dados, Teste, Resultado, ModoRolagem
-  efeitos/         Efeito, Buff, Condicao e implementações
+  efeitos/         Interface Efeito
+    buffs/         Interface Buff e estados temporários
+    condicoes/     Condicao e TipoCondicao
+    imediatos/     Dano, cura, compra e recuperação
+    aplicadores/   Criação e aplicação de buffs
   stats/           Atributo, Atributos
   andar/           Andar, Sala, TipoSala, Bau, EventoArmadilhas
   excecoes/        PAInsuficienteException, DeckVazioException (legada)

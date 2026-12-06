@@ -32,6 +32,9 @@ public class AtaqueInimigo {
         return nome; 
     }
 
+    // Rola acerto contra CA com vantagem/desvantagem; crítico dobra dados, não bônus fixo.
+    // Aplica dano extra
+
     public void executar(Ator atacante, Ator alvo) {
         ModoRolagem modo = Teste.modoDeAtaque(atacante, alvo);
         Resultado resultado = Teste.acerto(bonusAcerto, alvo.getCA(), modo);

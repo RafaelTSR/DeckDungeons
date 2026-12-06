@@ -1,8 +1,10 @@
-package core.efeitos;
+package core.efeitos.buffs;
 
 import core.atores.Ator;
 import core.carta.TipoDano;
 import core.dado.Dados;
+
+// Rola dano contínuo no início do turno do portador; desconta uma ocorrência.
 
 public class BuffDanoPorTurno implements Buff {
     private final Dados dano;
@@ -17,8 +19,8 @@ public class BuffDanoPorTurno implements Buff {
         this.fonte = fonte;
         this.dano = java.util.Objects.requireNonNull(dano);
         this.tipoDano = java.util.Objects.requireNonNull(tipoDano);
-        // ALTERAÇÃO: duração inicial precisa ser positiva.
-        if (turnos <= 0) throw new IllegalArgumentException("Turnos devem ser positivos");
+        if (turnos <= 0) 
+            throw new IllegalArgumentException("Turnos devem ser positivos");
         this.turnosRestantes = turnos;
     }
 
@@ -31,7 +33,7 @@ public class BuffDanoPorTurno implements Buff {
         turnosRestantes--;
     }
 
-    // ALTERAÇÃO: renova somente a duração; não acumula bônus nem recupera usos.
+
     @Override
     public void renovarDuracao(int turnos) { turnosRestantes = turnos; }
     @Override

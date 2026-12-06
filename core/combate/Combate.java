@@ -135,8 +135,8 @@ public class Combate {
         }
         System.out.println("  " + inimigo.getNome() + " | PV " + inimigo.getVida() + "/" + inimigo.getVidaMaxima() + " | CA " + inimigo.getCA());
         System.out.println("PA: " + jogador.getPA());
-        for (Ator ator : ordem) for (core.efeitos.Buff buff : ator.getBuffs()) {
-            String nome = buff instanceof core.efeitos.Condicao c ? c.getNome() : buff.getClass().getSimpleName();
+        for (Ator ator : ordem) for (core.efeitos.buffs.Buff buff : ator.getBuffs()) {
+            String nome = buff instanceof core.efeitos.condicoes.Condicao c ? c.getNome() : buff.getClass().getSimpleName();
             System.out.println("  Buff de " + ator.getNome() + ": " + nome
                 + (buff.getTurnosRestantes() >= 0 ? " | turnos: " + buff.getTurnosRestantes() : "")
                 + (buff.getUsosRestantes() >= 0 ? " | usos: " + buff.getUsosRestantes() : ""));

@@ -14,6 +14,7 @@ public class Inimigo extends Ator {
     private final int ataquesPorTurno;
     private final List<AtaqueInimigo> ataques = new ArrayList<>();
 
+    // Ator n jogavel com atributos proprios.
 
     public Inimigo(String nome, int vida, int ca, int bonusIniciativa, int destreza, int xp, int ataquesPorTurno) {
         super(nome, vida, new Atributos(10, destreza, 10, 10, 10, 10));
@@ -39,13 +40,16 @@ public class Inimigo extends Ator {
 
     //Turno do inimigo a cada ataque sorteia um jogador vivo e um dos ataques
     public void agir(List<Heroi> jogadores) {
-        if (!estaVivo() || ataques.isEmpty()) return;
+        if (!estaVivo() || ataques.isEmpty()) 
+            return;
         for (int i = 0; i < ataquesPorTurno; i++) {
             List<Heroi> vivos = new ArrayList<>();
             for (Heroi j : jogadores) {
-                if (j.estaVivo()) vivos.add(j);
+                if (j.estaVivo()) 
+                    vivos.add(j);
             }
-            if (vivos.isEmpty()) return;
+            if (vivos.isEmpty()) 
+                return;
 
             Heroi alvo = vivos.get(Dados.rolar(vivos.size()) - 1);
             AtaqueInimigo ataque = ataques.get(Dados.rolar(ataques.size()) - 1);

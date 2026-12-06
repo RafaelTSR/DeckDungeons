@@ -1,7 +1,11 @@
-package core.efeitos;
+package core.efeitos.aplicadores;
 
 import core.atores.Ator;
 import core.carta.Carta;
+import core.efeitos.Efeito;
+import core.efeitos.buffs.BuffCA;
+
+// Receita de bônus temporário de CA; cria um BuffCA novo quando aplicado.
 
 public class EfeitoBuffCA implements Efeito {
     private final int valor;

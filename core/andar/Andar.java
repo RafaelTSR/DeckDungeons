@@ -4,6 +4,8 @@ import core.atores.inimigos.Inimigos;
 import java.util.ArrayList;
 import java.util.List;
 
+// Agrupa as salas e cadastra a sequencia do primeiro andar.
+
 public class Andar {
     private final int numero;
     private final List<Sala> salas = new ArrayList<>();

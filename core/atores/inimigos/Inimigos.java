@@ -7,7 +7,7 @@ public class Inimigos {
 
     // nome, vida, CA, iniciativa, destreza, XP, ataques por turno
     public static Inimigo goblin() {
-        Inimigo i = new Inimigo("Goblin", 10, 15, 2, 15, 50, 1);
+        Inimigo i = new Inimigo("Goblin", 10, 15, 2, 10, 50, 1);
         i.adicionarAtaque(new AtaqueInimigo("Cimitarra", 4, new Dados(1, 6), 2, TipoDano.CORTANTE));
         i.adicionarAtaque(new AtaqueInimigo("Arco Curto", 4, new Dados(1, 6), 2, TipoDano.PERFURANTE));
         return i;
