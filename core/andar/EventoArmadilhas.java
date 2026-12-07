@@ -68,7 +68,24 @@ public class EventoArmadilhas {
             escolha = Entrada.lerInteiro("Escolha o caminho (1-" + caminhos.size() + "): ", 1, caminhos.size());
         }
 
-        Caminho caminho = caminhos.get(escolha - 1);
+        executarEscolha(jogador, escolha - 1);
+    }
+
+    /** Consulta as opções sem realizar rolagens nem alterar o jogador. */
+    public List<String> opcoes(Heroi jogador) {
+        List<String> opcoes = new ArrayList<>();
+        for (Caminho c : caminhos) {
+            opcoes.add(c.nome + " | " + c.atributo + " CD " + c.cd
+                    + " | bônus " + jogador.getAtributos().modificador(c.atributo)
+                    + (c.temRecompensa ? " | baú" : ""));
+        }
+        return List.copyOf(opcoes);
+    }
+
+    /** Executa a escolha (índice a partir de zero), tanto no terminal quanto na interface. */
+    public void executarEscolha(Heroi jogador, int indice) {
+        if (!jogador.estaVivo()) throw new IllegalArgumentException("Herói caído");
+        Caminho caminho = caminhos.get(indice);
         int mod = jogador.getAtributos().modificador(caminho.atributo);
         Resultado resultado = new Resultado(Teste.rolarD20(ModoRolagem.NORMAL), mod, caminho.cd);
         System.out.println(jogador.getNome() + " tenta \"" + caminho.nome + "\" -> " + resultado);

@@ -1,9 +1,15 @@
-// Criado inteiramente por IA para apresentação rapida.
+@rem Compila e executa a interface gráfica.
 
 @echo off
 cd /d "%~dp0"
 
 echo Compilando Deck Dungeons...
+
+if not exist "javafx-sdk\lib\javafx.controls.jar" (
+    echo JavaFX SDK nao encontrado.
+    pause
+    exit /b 1
+)
 
 if not exist out-fx mkdir out-fx
 
@@ -17,6 +23,6 @@ if errorlevel 1 (
 
 echo Iniciando Deck Dungeons...
 
-java --module-path "javafx-sdk/lib" --add-modules javafx.controls,javafx.graphics -cp "out-fx;." ui.MainFX
+java --enable-native-access=javafx.graphics --module-path "javafx-sdk/lib" --add-modules javafx.controls,javafx.graphics -cp "out-fx;." ui.MainFX
 
 pause

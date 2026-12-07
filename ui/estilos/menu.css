@@ -1,42 +1,66 @@
 /* Produzido por IA */
-/* Aparência do fundo da tela. */
-.fundo-menu {
-    -fx-background-color: #17171f;
-}
-
-/* Título principal do jogo. */
 .titulo-menu {
-    -fx-font-size: 48px;
+    -fx-font-size: 64px;
+    -fx-font-family: "Georgia";
     -fx-font-weight: bold;
-    -fx-text-fill: #d4b478;
+    -fx-text-fill: #e5c78b;
 }
 
-/* Texto abaixo do título. */
 .subtitulo-menu {
-    -fx-font-size: 18px;
-    -fx-text-fill: #aaaaaa;
+    -fx-font-size: 20px;
+    -fx-text-fill: #ded2bf;
 }
 
-/* Aparência padrão dos botões. */
 .botao-menu {
-    -fx-background-color: #302b2b;
+    -fx-background-color: #302925;
     -fx-text-fill: #e5d1a6;
-    -fx-font-size: 16px;
+
+    -fx-font-size: 18px;
+    -fx-font-family: "Georgia";
+
     -fx-border-color: #987b48;
     -fx-border-width: 2px;
+
     -fx-border-radius: 6px;
     -fx-background-radius: 6px;
+
     -fx-padding: 12px 28px;
     -fx-cursor: hand;
 }
 
-/* Aparência ao passar o mouse. */
 .botao-menu:hover {
     -fx-background-color: #51412c;
     -fx-border-color: #e6c785;
 }
 
-/* Aparência ao pressionar o botão. */
 .botao-menu:pressed {
     -fx-background-color: #211b17;
 }
+
+/* Área de informações sobre as regras do jogo. */
+.regras {
+    -fx-background-color: #22222b;
+}
+
+/* Labels que estão dentro da área de regras. */
+.regras .label {
+    -fx-text-fill: #e5d1a6;
+    -fx-font-size: 18px;
+}
+
+/* Fundo do componente de rolagem. */
+.scroll-pane {
+    -fx-background-color: transparent;
+}
+
+/* Área visível interna do ScrollPane. */
+.scroll-pane > .viewport {
+    -fx-background-color: #22222b;
+}
+
+/* Camada escura sobre a imagem de fundo. */
+.camada-menu {
+    -fx-background-color: rgba(0, 0, 0, 0.45);
+}
+
+.fundo-menu { -fx-background-color: #17171f; }

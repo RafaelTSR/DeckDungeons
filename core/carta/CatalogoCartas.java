@@ -16,7 +16,7 @@ import core.stats.Atributo;
 
 public class CatalogoCartas {
 
-    /*
+    /* O como cadastrar foi feito por IA pra melhorar o entendimento, as descrições tbm
      * COMO CADASTRAR UMA CARTA
      *
      * 1. Declare public static final Carta NOME_DA_CARTA.

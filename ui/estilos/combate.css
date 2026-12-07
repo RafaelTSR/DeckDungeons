@@ -1,0 +1,38 @@
+.root {-fx-font-family: 'Segoe UI', sans-serif; -fx-font-size: 14px; -fx-background-color: #151821; -fx-text-fill: #e5d9c4;}
+.label {-fx-text-fill: #e5d9c4;}
+.logo {-fx-font-size: 46px; -fx-font-weight: bold; -fx-text-fill: #e4bd73;}
+.room-title {-fx-font-size: 55px; -fx-font-weight: bold; -fx-text-fill: #e4bd73;}
+.heading {-fx-font-size: 19px; -fx-font-weight: bold; -fx-text-fill: #e4bd73;}
+.subtitle {-fx-font-size: 15px; -fx-text-fill: #b9bbc5;}
+.help {-fx-font-size: 18px; -fx-line-spacing: 12px; -fx-max-width: 800px;}
+.menu {-fx-background-image: url('../../assets/cenarios/masmorra.png'); -fx-background-size: cover; -fx-background-position: center; -fx-padding: 36px;}
+.button, .toggle-button {-fx-background-color: #363b4a; -fx-border-color: #8e7950; -fx-border-radius: 5; -fx-background-radius: 5; -fx-text-fill: #f1e3c7; -fx-padding: 10 18; -fx-cursor: hand;}
+.button:hover, .toggle-button:hover {-fx-background-color: #51566a;}
+.toggle-button:selected, .selected-card {-fx-border-color: #f8d27e; -fx-border-width: 3; -fx-background-color: #4a4438;}
+.button:disabled {-fx-opacity: .48;}
+.arena {-fx-background-image: url('../../assets/cenarios/masmorra.png'); -fx-background-size: cover; -fx-background-position: center; -fx-border-color: #756443; -fx-border-radius: 8; -fx-padding: 8px; -fx-min-height: 220px;}
+.actor {-fx-padding: 6; -fx-background-color: rgba(19,22,29,.72); -fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: #5b5549; -fx-min-width: 200px;}
+.active-actor {-fx-border-color: #dfb65b; -fx-border-width: 2;}
+.target {-fx-border-color: #79dca1; -fx-border-width: 3; -fx-cursor: hand;}
+.actor-name {-fx-font-weight: bold; -fx-font-size: 15px;}
+.stats {-fx-font-size: 13px;}
+.buff {-fx-font-size: 12px; -fx-text-fill: #9edab1;}
+.progress-bar > .bar {-fx-background-color: #a9474c; -fx-background-insets: 0;}
+.progress-bar > .track {-fx-background-color: #39313b;}
+.card-button {-fx-background-color: #292e3a; -fx-padding: 8;  -fx-alignment: top-center;}
+.card-title {-fx-font-size: 15px; -fx-font-weight: bold;}
+.card-cost {-fx-font-size: 12px; -fx-text-fill: #e4bd73;}
+.card-description {-fx-font-size: 12px; -fx-text-fill: #d7dce6;}
+.text-area, .text-area .content {-fx-background-color: #202530; -fx-text-fill: #d7dce6; -fx-control-inner-background: #202530;}
+.scroll-pane, .scroll-pane > .viewport {-fx-background-color: transparent;}
+
+/* A descrição é uma camada separada e nunca redimensiona a mão. */
+.detalhes-carta { -fx-background-color: #24232d; -fx-border-color: #e4bd73; -fx-padding: 14; -fx-font-size: 14; }
+
+/* Cores discretas para distinguir os cinco tipos, sem mudar as regras. */
+.carta-arma { -fx-border-color: #a4895e; }
+.carta-tecnica { -fx-border-color: #859bbf; }
+.carta-magia { -fx-border-color: #a58ac2; }
+.carta-item { -fx-border-color: #8aaf83; }
+.carta-evento { -fx-border-color: #c28d71; }
+.card-button.selected-card { -fx-border-color: #f8d27e; -fx-border-width: 3; }
