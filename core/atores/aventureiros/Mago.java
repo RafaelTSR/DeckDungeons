@@ -7,7 +7,7 @@ import core.stats.Atributos;
 
 public final class Mago extends Jogador {
     public Mago() {
-        super("Micael - O mago.", 10, new Atributos(8, 12, 12, 18, 14, 10));
+        super("Micael, O Mago.", 10, new Atributos(8, 12, 12, 18, 14, 10));
         adicionarSalvaguarda(Atributo.INTELIGENCIA);
         adicionarSalvaguarda(Atributo.SABEDORIA);
         modificaRegra();

@@ -8,7 +8,7 @@ import core.stats.Atributos;
 //Personagem jogável focado em Sabedoria, Cura e Proteção
 public final class Clerigo extends Jogador {
     public Clerigo() {
-        super("Pedro - O curandeiro", 12, new Atributos(12, 10, 12, 10, 18, 12));
+        super("Pedro, O Clérigo", 12, new Atributos(12, 10, 12, 10, 18, 12));
         adicionarSalvaguarda(Atributo.SABEDORIA);
         adicionarSalvaguarda(Atributo.CARISMA);
         modificaRegra();

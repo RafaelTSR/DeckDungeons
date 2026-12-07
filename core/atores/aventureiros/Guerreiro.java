@@ -7,7 +7,7 @@ import core.stats.Atributos;
 
 public final class Guerreiro extends Jogador {
     public Guerreiro() {
-        super("Gabriel, O guerreiro.", 16, new Atributos(18, 12, 16, 8, 12, 8));
+        super("Gabriel, O Guerreiro.", 16, new Atributos(18, 12, 16, 8, 12, 8));
         adicionarSalvaguarda(Atributo.FORCA);
         adicionarSalvaguarda(Atributo.CONSTITUICAO);
         modificaRegra();

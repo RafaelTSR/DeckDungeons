@@ -7,14 +7,14 @@ public class Inimigos {
 
     // nome, vida, CA, iniciativa, destreza, XP, ataques por turno
     public static Inimigo goblin() {
-        Inimigo i = new Inimigo("Goblin", 10, 15, 2, 10, 50, 1);
+        Inimigo i = new Inimigo("Goblin", 10, 11, 2, 10, 50, 1);
         i.adicionarAtaque(new AtaqueInimigo("Cimitarra", 4, new Dados(1, 6), 2, TipoDano.CORTANTE));
         i.adicionarAtaque(new AtaqueInimigo("Arco Curto", 4, new Dados(1, 6), 2, TipoDano.PERFURANTE));
         return i;
     }
 
     public static Inimigo hobgoblin() {
-        Inimigo i = new Inimigo("Hobgoblin", 11, 18, 3, 12, 100, 1);
+        Inimigo i = new Inimigo("Hobgoblin", 11, 13, 3, 12, 100, 1);
         i.adicionarAtaque(new AtaqueInimigo("Espada Longa", 3, new Dados(2, 10), 1, TipoDano.CORTANTE));
         i.adicionarAtaque(new AtaqueInimigo("Arco Longo", 3, new Dados(1, 8), 1, new Dados(3, 4), TipoDano.PERFURANTE));
         return i;
@@ -27,7 +27,7 @@ public class Inimigos {
     }
 
     public static Inimigo goblinChefe() {
-        Inimigo i = new Inimigo("Goblin Chefe", 21, 17, 2, 15, 200, 2);
+        Inimigo i = new Inimigo("Goblin Chefe", 21, 16, 2, 15, 200, 2);
         i.adicionarAtaque(new AtaqueInimigo("Cimitarra", 4, new Dados(1, 6), 2, TipoDano.CORTANTE));
         i.adicionarAtaque(new AtaqueInimigo("Arco Curto", 4, new Dados(1, 6), 2, TipoDano.PERFURANTE));
         return i;
