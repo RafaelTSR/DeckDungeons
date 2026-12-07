@@ -2,3 +2,8 @@ out/
 *.class
 ranking.csv
 fontes.tmp
+
+# JavaFX SDK
+/javafx-sdk/
+# Arquivos compilados da interface
+/out-fx/

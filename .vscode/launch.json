@@ -1,0 +1,15 @@
+// Criado por IA pra ajudar a rodar a interface.
+{
+    "version": "0.2.0",
+    "configurations": [
+        
+        {
+            "type": "java",
+            "name": "Deck Dungeons - JavaFX",
+            "request": "launch",
+            "mainClass": "ui.MainFX",
+            "cwd": "${workspaceFolder}",
+            "vmArgs": "--module-path \"${workspaceFolder}/javafx-sdk/lib\" --add-modules javafx.controls,javafx.graphics"
+        }
+    ]
+}

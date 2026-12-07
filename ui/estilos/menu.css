@@ -1,0 +1,42 @@
+/* Produzido por IA */
+/* Aparência do fundo da tela. */
+.fundo-menu {
+    -fx-background-color: #17171f;
+}
+
+/* Título principal do jogo. */
+.titulo-menu {
+    -fx-font-size: 48px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #d4b478;
+}
+
+/* Texto abaixo do título. */
+.subtitulo-menu {
+    -fx-font-size: 18px;
+    -fx-text-fill: #aaaaaa;
+}
+
+/* Aparência padrão dos botões. */
+.botao-menu {
+    -fx-background-color: #302b2b;
+    -fx-text-fill: #e5d1a6;
+    -fx-font-size: 16px;
+    -fx-border-color: #987b48;
+    -fx-border-width: 2px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 12px 28px;
+    -fx-cursor: hand;
+}
+
+/* Aparência ao passar o mouse. */
+.botao-menu:hover {
+    -fx-background-color: #51412c;
+    -fx-border-color: #e6c785;
+}
+
+/* Aparência ao pressionar o botão. */
+.botao-menu:pressed {
+    -fx-background-color: #211b17;
+}

@@ -1,0 +1,7 @@
+// Criado por IA pra correção de problema.
+
+{
+    "java.project.referencedLibraries": [
+        "javafx-sdk/lib/*.jar"
+    ]
+}
