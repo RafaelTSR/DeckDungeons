@@ -83,7 +83,7 @@ public class DeckDungeons implements Jogo {
         return andarConcluido || todosCaidos();
     }
 
-    // MESCLA: modo de teste sem entrada interativa.
+    //  modo de teste sem entrada interativa.
     public void jogarAutomatico() {
         jogadores = new ArrayList<>(List.of(new Guerreiro(), new Clerigo()));
         salaAtual = 0;
@@ -148,7 +148,7 @@ public class DeckDungeons implements Jogo {
     //Turnos
     private boolean jogarSalaDeCombate(Sala sala, boolean automatico) {
         combate = new Combate(jogadores, sala.getInimigo(), automatico);
-        // MESCLA: uma única implementação do laço de combate, inclusive limite de rodadas.
+        //  uma única implementação do laço de combate, inclusive limite de rodadas.
         if (combate.iniciar()) {
             distribuirXP(sala.getInimigo().getXp());
             return true;

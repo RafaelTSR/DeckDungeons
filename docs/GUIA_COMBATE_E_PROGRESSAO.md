@@ -1,28 +1,63 @@
-# 4 — Consulte depois de estudar os atores e efeitos
+# Combate e progressão
 
-## Fluxo geral
+O combate acontece por turnos. Os dois heróis enfrentam um inimigo e cada personagem realiza suas ações de acordo com a ordem de iniciativa.
 
-`core.Main` escolhe modo normal, automático (--auto) ou sala inicial. `jogo.DeckDungeons` implementa `Jogo`, escolhe dois personagens, percorre salas do primeiro andar, chama Combate ou evento, distribui XP, descanso e resultado final. `Jogo` é a interface acadêmica com iniciarJogo, jogarTurno, jogoAcabou e método de dado estático.
+## Ordem dos turnos
 
-## core.combate
+A classe `Iniciativa` organiza os atores pela Destreza. Caso dois personagens tenham o mesmo valor, uma rolagem de D20 serve para desempatar. A ordem é definida no início da batalha e permanece durante o combate.
 
-- `Iniciativa`: empacota ator, DES inteiro e d20 de desempate; Comparator ordena maior primeiro. Empates inclusive no d20 mantêm ordem da lista, pela ordenação estável. Ordem definida no início da batalha.
-- `Combate`: rola iniciativa, executa rodadas (limite 100), chama iniciarTurnoDe, pula mortos, executa turno do herói ou inimigo, chama finalizarTurno, limpa buffs ao encerrar. `turnoDoJogador` usa leitura do console; `mostrarSituacao` mostra cartas e condições; `escolherAlvo` seleciona inimigo, próprio ou aliado vivo. Modo automático sorteia cartas que cabem nos PA.
-- `CatalogoReserva`: ataque de 1 PA, 1d4 contundente + FOR, disponível quando mão e deck vazios; não entra no cemitério.
-- `ResolvedorAcao`: valida atores vivos e equipes. Se ATAQUE, consome eventual bônus de próxima magia, filtra efeitos de dano, usa o maior número de ataques, executa uma rolagem por ataque e somente componentes correspondentes. Bênção adiciona d4. Após acerto aplica dano extra; outros efeitos só se houve acerto e alvo vive. Para outras resoluções chama aplicar de cada efeito, inclusive salvaguarda implementada em EfeitoDanoArea.
+Na versão de terminal, `Combate` controla as rodadas. No início de cada turno são processados os efeitos ativos do personagem. Se ele ainda estiver vivo, poderá realizar suas ações. Ao finalizar o turno, os buffs comuns têm sua duração atualizada. Personagens mortos não realizam ações.
 
-## core.dado e stats
+Os heróis utilizam cartas e pontos de ação. Os inimigos escolhem ataques da sua própria lista. Quando um herói fica sem cartas na mão e no deck, existe um ataque de reserva que custa 1 PA e causa 1d4 de dano contundente mais o modificador de Força.
 
-`Dados`: quantidade e lados, Random compartilhado; `rolar` soma resultados. `Atributos`: EnumMap base e bônus; `merge` soma valor, `floorDiv(valor-10,2)` arredonda para baixo mesmo com negativos. `Teste`: vantagem usa maior de dois d20, desvantagem menor; se ambas as condições ocorrem, rolagem normal. `Resultado`: guarda dado, bônus, alvo e sucesso. 20/1 naturais só decidem automaticamente no ataque.
+## ResolvedorAcao.java
 
-## core.andar
+O resolvedor é responsável por verificar o alvo e executar os efeitos das cartas.
 
-`Andar.andar1` cadastra 10 salas: 1–3 Goblin, 4 Hobgoblin, 5 Goblin Chefe, 6–7 Bugbear, 8 evento, 9 Hobgoblin, 10 Arthur. `Sala` guarda número, TipoSala e inimigo (null no evento). `EventoArmadilhas` percorre heróis vivos, escolhe caminho, testa atributo/CD, dá dano d6 em falha ou possível recompensa em sucesso. `Bau` usa recursão para modelar baús internos, com limite de profundidade.
+Em uma carta de ataque, primeiro é calculado o bônus de acerto. Caso o personagem tenha Bênção, é acrescentado um D4. Depois é feita a rolagem contra a CA do alvo. Se o ataque acertar, os efeitos de dano são aplicados. Se errar, o ataque não causa esse dano.
 
-## core.util e exceções
+Algumas cartas possuem mais de um ataque. Nesse caso, cada ataque tem sua própria rolagem. Os efeitos secundários de uma carta de ataque só são aplicados se pelo menos um ataque acertar e o alvo continuar vivo.
 
-`Entrada.lerInteiro`: Scanner, repete até entrada numérica no intervalo; fim da entrada encerra com exceção. `Ranking`: arquivo ranking.csv com data, personagem, pontos, resultado e sala; lê e ordena por pontos. `Som`: gera amostras de áudio e toca por Java Sound; pode desativar para testes. `PAInsuficienteException`: custo excede saldo; `DeckVazioException`: tipo de exceção específico preservado (Deck.comprar atual retorna null no vazio).
+Cartas que não utilizam a resolução de ataque executam seus efeitos diretamente. Quando existe uma salvaguarda, o próprio efeito correspondente realiza o teste.
 
-## JavaFX futuramente
+O resolvedor também permite cadastrar um ouvinte que recebe o resultado da rolagem. A interface usa esse resultado para reproduzir o som de erro, sem precisar colocar código JavaFX dentro do núcleo.
 
-O núcleo ainda contém System.out e algumas entradas bloqueantes. Não foi separado nesta revisão. Para interface gráfica, estudar Stage, Scene, layouts, Button e eventos; depois adaptar o controle dos turnos sem bloquear o JavaFX Application Thread. Preserve as regras em Heroi, Ator, efeitos e ResolvedorAcao.
+## Dados e atributos
+
+`Dados` representa uma quantidade de dados e o número de lados de cada um. Por exemplo, `new Dados(2, 6)` representa 2d6, ou seja, a soma de dois dados de seis lados.
+
+`Atributos` guarda os valores base e os bônus de cada atributo. O modificador é calculado por `(valor - 10) / 2`, arredondado para baixo. Um atributo de 18 possui modificador +4, enquanto um atributo de 9 possui modificador -1.
+
+A classe `Teste` realiza as rolagens. Com vantagem, são rolados dois D20 e usado o maior. Com desvantagem, é usado o menor. Quando as duas condições estão presentes, a rolagem é normal.
+
+`Resultado` guarda as informações da rolagem e indica se o teste teve sucesso. Nos ataques, um 20 natural é crítico e um 1 natural é erro automático.
+
+## Salas e progressão
+
+O primeiro andar possui 10 salas. A classe `Andar` monta a sequência e `Sala` guarda seu número, tipo e inimigo, quando houver.
+
+| Sala | Encontro |
+|---|---|
+| 1 a 3 | Goblin |
+| 4 | Hobgoblin |
+| 5 | Goblin Chefe |
+| 6 e 7 | Bugbear |
+| 8 | Evento de armadilhas |
+| 9 | Hobgoblin |
+| 10 | Arthur |
+
+O `EventoArmadilhas` permite escolher caminhos e realizar testes de atributos. Uma falha pode causar dano, enquanto um sucesso pode conceder uma recompensa. `Bau` representa baús que podem conter outros baús, usando recursividade com um limite de profundidade.
+
+A experiência recebida permite subir de nível e aumentar a vida máxima dos heróis. A pontuação é calculada a partir do dano e da cura registrados.
+
+## Arquivos auxiliares
+
+`Entrada` recebe e valida as escolhas do jogador na versão de terminal. `Ranking` salva as informações da partida em `ranking.csv`. `Som` cuida do áudio do terminal.
+
+A exceção `PAInsuficienteException` é utilizada quando o custo de uma carta ultrapassa os PA disponíveis.
+
+## Combate na interface gráfica
+
+Na versão JavaFX, o `ControladorCombate` organiza os estados da partida e a `TelaCombate` apresenta as ações disponíveis. O jogador seleciona uma carta, escolhe um alvo e acompanha o resultado pelo histórico e pelas animações.
+
+As músicas e os efeitos são reproduzidos pelo `GerenciadorAudio`. O áudio antigo do terminal é desativado ao iniciar a interface gráfica.

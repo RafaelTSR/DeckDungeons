@@ -44,7 +44,7 @@ public class Combate {
 
     // Buffs avançam pela duração, não são removidos todos de uma vez.
     public void iniciarTurnoDe(Ator ator) {
-        // MESCLA: cada ator avança seus próprios buffs exatamente uma vez.
+        //  cada ator avança seus próprios buffs exatamente uma vez.
         if (!ator.estaVivo()) return;
         ator.iniciarTurno();
     }

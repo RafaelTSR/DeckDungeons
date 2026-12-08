@@ -1,100 +1,112 @@
-# 3 — Guia de efeitos e buffs
+# Efeitos e buffs
 
-**Efeito** é receita compartilhável; **Buff** é estado vivo criado para o ator. A interface Efeito possui aplicar(usuario, alvo, carta) e descrever(usuario, carta). A primeira modifica o jogo; a segunda apenas descreve. O método default de Buff não faz nada ou retorna um valor neutro; ativo é obrigatório.
+Os efeitos representam o que uma carta faz quando é utilizada. Uma carta pode causar dano, recuperar vida, comprar cartas ou aplicar uma proteção temporária, por exemplo.
 
-## Construtores disponíveis
+Um `Efeito` descreve uma ação. Já um `Buff` representa um estado que fica ativo em um personagem durante algum tempo ou até ser consumido.
 
-Nos exemplos abaixo, `Dados(2, 8)` significa 2d8. As chamadas são argumentos de `.efeito(...)` do Builder; inclua `new`.
+## Interface Efeito
 
-| Classe e parâmetros | Uso |
+O método `aplicar(usuario, alvo, carta)` executa o efeito da carta. O método `descrever(usuario, carta)` gera um texto explicando o efeito, sem executá-lo.
+
+### Efeitos de dano e cura
+
+| Construtor | Funcionamento |
 |---|---|
-| EfeitoDano(dados, tipoDano) | Dano imediato somando modificador do atributo da carta |
-| EfeitoDano(dados, tipoDano, atributo) | Atributo explícito no dano; null desativa modificador do dano |
-| EfeitoDano(dados, tipoDano, atributo, ataques) | Número de acertos testados separadamente pelo resolvedor |
-| EfeitoDano(dados, tipoDano, atributo, ataques, dadosExtra) | Dados adicionais do mesmo tipo, em cada acerto |
-| EfeitoDanoArea(dados, tipoDano, atributoSalvaguarda) | CD pelo atributo da carta, defesa pelo atributo passado, metade do dano se resistir; atualmente um alvo |
-| EfeitoCura(dado) | Dados + atributo da carta se houver |
-| EfeitoCura(dado, atributo) | Modificador explícito ou da carta se null |
-| EfeitoCura(dado, atributo, bonusFixo) | Soma valor fixo |
-| EfeitoCura(dado, atributo, bonusFixo, somaNivel) | true soma nível do usuário se herói |
-| EfeitoBuffCA(valor, turnos) | Novo BuffCA no alvo |
-| EfeitoBuff(tipo, valor, consumivel, noUsuario) | Condição por 2 turnos |
-| EfeitoBuff(tipo, valor, consumivel, noUsuario, turnos) | Condição com duração explícita |
-| EfeitoBuff(tipo, valor, atributoDoValor, consumivel, noUsuario) | Soma modificador ao valor, duração 2 |
-| EfeitoBuff(tipo, valor, atributoDoValor, consumivel, noUsuario, turnos) | Todos os parâmetros |
-| EfeitoAplicarBuff(fabrica) | Supplier que cria novo Buff em cada chamada |
-| EfeitoDanoExtra(dado, tipo, usos) | Dano adicional limitado por usos, sem duração em turnos |
-| EfeitoDanoExtra(dado, tipo, usos, turnos) | Expira por usos ou turnos; -1 significa sem limite por turnos |
-| EfeitoDanoPorTurno(dano, tipoDano, turnos) | Aplica dano no início do turno do alvo |
-| EfeitoComprar(quantidade) | Compra até quantidade, respeitando mão e deck; apenas usuário Heroi |
-| EfeitoRelembrar() | Recupera magia aleatória do cemitério para deck do usuário |
-| EfeitoDescanso() | Descanso curto do usuário e alvo, uma vez se forem o mesmo |
+| `EfeitoDano(dados, tipoDano)` | Causa dano e soma o modificador do atributo da carta. |
+| `EfeitoDano(dados, tipoDano, atributo)` | Permite informar o atributo usado no dano. `null` desativa esse modificador. |
+| `EfeitoDano(dados, tipoDano, atributo, ataques)` | Define uma quantidade de ataques separados. |
+| `EfeitoDano(dados, tipoDano, atributo, ataques, dadosExtra)` | Acrescenta dados adicionais em cada acerto. |
+| `EfeitoDanoArea(dados, tipoDano, atributoSalvaguarda)` | Realiza uma salvaguarda e reduz o dano pela metade em caso de sucesso. Atualmente usa um alvo. |
+| `EfeitoCura(dado)` | Recupera vida usando os dados e o atributo da carta, se houver. |
+| `EfeitoCura(dado, atributo)` | Permite definir o atributo da cura. |
+| `EfeitoCura(dado, atributo, bonusFixo)` | Acrescenta um valor fixo à cura. |
+| `EfeitoCura(dado, atributo, bonusFixo, somaNivel)` | Pode acrescentar o nível do herói à cura. |
 
-### Exemplo: ataque simples e ataque múltiplo
+Exemplo de um efeito de ataque com 2d6 de dano:
 
 ```java
 .atributo(Atributo.FORCA)
 .efeito(new EfeitoDano(new Dados(2, 6), TipoDano.CONTUNDENTE))
 ```
 
-2d6 em um ataque. Para dois ataques, cada qual com 1d6 e seu próprio teste, use `new EfeitoDano(new Dados(1, 6), TipoDano.CONTUNDENTE, Atributo.FORCA, 2)`. A contagem de ataques é interpretada por ResolvedorAcao, não por `EfeitoDano.aplicar` isoladamente. Crítico rola dados uma segunda vez, não dobra o modificador fixo. O parâmetro `null` no dano não retira atributo da carta do teste de acerto.
-
-### Exemplo: condição genérica
+Nesse exemplo, os dois dados pertencem ao mesmo ataque. Para fazer dois ataques separados de 1d6, podemos usar:
 
 ```java
-.efeito(new EfeitoBuff(
-    TipoCondicao.BONUS_CA,  // tipo
-    4,                     // valor fixo
-    false,                 // consumivel: não acaba ao usar
-    true,                  // noUsuario: aplica em quem joga
-    2                      // turnos
-))
+.efeito(new EfeitoDano(new Dados(1, 6), TipoDano.CONTUNDENTE, Atributo.FORCA, 2))
 ```
 
-| TipoCondicao | Comportamento atual |
+Cada ataque realiza seu próprio teste de acerto. Em um crítico, os dados de dano são rolados novamente, mas o modificador fixo não é dobrado.
+
+### Outros efeitos
+
+| Construtor | Funcionamento |
 |---|---|
-| BONUS_CA | Soma valor à CA enquanto ativa |
-| VANTAGEM_ACERTO | Vantagem do atacante |
-| VANTAGEM_CONTRA | Vantagem de quem ataca o portador |
-| DESVANTAGEM_CONTRA | Desvantagem de quem ataca o portador |
-| BONUS_PROXIMA_MAGIA | Bônus fixo de dano de próxima magia, consumido pelo fluxo de magia ofensiva |
-| BENCAO | +1d4 no acerto de cartas ATAQUE |
+| `EfeitoBuffCA(valor, turnos)` | Aumenta a CA por uma quantidade de turnos. |
+| `EfeitoBuff(tipo, valor, consumivel, noUsuario)` | Aplica uma condição por dois turnos. |
+| `EfeitoBuff(tipo, valor, consumivel, noUsuario, turnos)` | Permite definir a duração da condição. |
+| `EfeitoBuff(tipo, valor, atributoDoValor, consumivel, noUsuario)` | Soma um modificador ao valor, com duração de dois turnos. |
+| `EfeitoBuff(tipo, valor, atributoDoValor, consumivel, noUsuario, turnos)` | Permite definir todos esses parâmetros. |
+| `EfeitoAplicarBuff(fabrica)` | Cria e aplica uma nova instância de buff. |
+| `EfeitoDanoExtra(dado, tipo, usos)` | Acrescenta dano por uma quantidade de usos. |
+| `EfeitoDanoExtra(dado, tipo, usos, turnos)` | Limita o efeito por usos ou turnos. |
+| `EfeitoDanoPorTurno(dano, tipoDano, turnos)` | Causa dano no início do turno do alvo. |
+| `EfeitoComprar(quantidade)` | Compra cartas respeitando o limite da mão. |
+| `EfeitoRelembrar()` | Recupera uma magia do cemitério. |
+| `EfeitoDescanso()` | Aplica descanso curto ao usuário e ao alvo, sem repetir se forem o mesmo personagem. |
 
-`consumivel` é consultado por Ator.usarCondicao para condições de ataque. O consumo de bônus de próxima magia é tratado separadamente; Bênção é consultada sem consumo por ataque. A descrição não executa consumo. EfeitoBuffCA e EfeitoBuff(BONUS_CA,...) têm finalidade parecida, mas criam classes de buff diferentes; não foram unificados.
+## Condições
 
-### Exemplo: atributo por Supplier
+A classe `Condicao` implementa a interface `Buff`. O `TipoCondicao` indica qual regra será usada enquanto a condição estiver ativa.
+
+| Tipo | Funcionamento |
+|---|---|
+| `BONUS_CA` | Aumenta a classe de armadura. |
+| `VANTAGEM_ACERTO` | Dá vantagem ao atacante. |
+| `VANTAGEM_CONTRA` | Dá vantagem a quem ataca o personagem afetado. |
+| `DESVANTAGEM_CONTRA` | Dá desvantagem a quem ataca o personagem afetado. |
+| `BONUS_PROXIMA_MAGIA` | Aumenta o dano da próxima magia ofensiva. |
+| `BENCAO` | Acrescenta 1d4 ao teste de acerto das cartas de ataque. |
+
+Exemplo de uma proteção de +4 na CA durante dois turnos:
 
 ```java
-.efeito(new EfeitoAplicarBuff(
-    () -> new BuffAtributo(Atributo.FORCA, 2, 3)
-))
+.efeito(new EfeitoBuff(TipoCondicao.BONUS_CA, 4, false, true, 2))
 ```
 
-`() ->` é uma função sem argumentos. Supplier.get executa essa função no momento de aplicar, criando nova instância. `? extends Buff` aceita qualquer classe que implemente Buff. Não reutilize uma instância pronta. O EfeitoAplicarBuff não sobrescreve descrever nesta versão.
+O `false` indica que a condição não é consumida ao ser usada. O `true` indica que o efeito será aplicado no próprio usuário da carta.
 
-## Classes de estado
+## Classes de buff
 
-| Classe | Estado | Quando muda |
-|---|---|---|
-| BuffCA(valor, turnos) | Valor de CA e duração | Fim do turno; CA calculada na consulta |
-| BuffAtributo(atributo, valor, turnos) | Bônus e duração | Soma ao aplicar, subtrai ao expirar; desconto no fim |
-| BuffDanoExtra(dado, tipo, usos[, turnos]) | Usos e duração | Consome ao causar dano; desconto no fim se limitado |
-| BuffDanoPorTurno(dano, tipoDano, turnos[, fonte]) | Duração e fonte opcional | Dano e desconto no início; registra dano na fonte se existir |
-| Condicao(tipo, nome, valor, fonte, consumivel[, turnos]) | Tipo, valor e duração | Fim do turno ou consumo quando a mecânica a consultar |
+| Classe | Funcionamento |
+|---|---|
+| `BuffCA` | Aumenta a CA durante alguns turnos. |
+| `BuffAtributo` | Aumenta um atributo e retira o bônus quando expira. |
+| `BuffDanoExtra` | Acrescenta dano até acabar seus usos ou sua duração. |
+| `BuffDanoPorTurno` | Causa dano no início dos turnos. |
+| `Condicao` | Controla condições como vantagem, proteção e Bênção. |
 
-Interface Buff: aoAplicar, aoExpirar, aoIniciarTurno, aoFinalizarTurno, renovarDuracao, ativo, getTurnosRestantes, getUsosRestantes, bonusCA, bonusAoCausarDano e tipoDanoAdicional. -1 indica ausência de limite correspondente. Renovar não soma bônus nem recupera usos existentes. Ator controla o relógio e a remoção, não o catálogo.
+A interface `Buff` possui métodos como `aoAplicar`, `aoExpirar`, `aoIniciarTurno` e `aoFinalizarTurno`. Eles definem o que acontece em cada momento. O método `ativo()` verifica se o efeito ainda está funcionando. O valor `-1` indica ausência do limite correspondente de turnos ou usos.
 
-## Organização dos pacotes (aplicada)
+Um buff comum perde duração no final do turno do personagem que o recebeu, desde que já estivesse ativo no início e não tenha sido renovado. Dano contínuo age e perde duração no início do turno. Quando a mesma carta reaplica um buff equivalente, sua duração é renovada sem somar novamente o bônus ou restaurar usos. Cartas diferentes podem acumular efeitos. Os buffs são removidos ao final da batalha.
 
-- `core.efeitos`: contrato `Efeito`.
-- `core.efeitos.buffs`: contrato `Buff` e estados temporários especializados.
-- `core.efeitos.condicoes`: `Condicao` e `TipoCondicao`.
-- `core.efeitos.imediatos`: dano, cura, compra, recuperação e descanso.
-- `core.efeitos.aplicadores`: efeitos que criam e aplicam buffs ou condições.
+### Criando um buff de atributo
 
-Para cadastrar cartas, importe as classes dos respectivos subpacotes. O wildcard `import core.efeitos.*;` não inclui subpacotes. Nenhuma assinatura de método ou regra de combate foi alterada.
+```java
+.efeito(new EfeitoAplicarBuff(() -> new BuffAtributo(Atributo.FORCA, 2, 3)))
+```
 
-Exemplo de imports:
+Esse exemplo aumenta a Força em 2 durante três turnos. O `Supplier` recebe uma função que cria o buff quando o efeito é aplicado. Assim, cada personagem recebe sua própria instância, com sua própria duração.
+
+## Organização dos efeitos
+
+As classes ficam dentro de `core.efeitos` e seus subpacotes:
+
+- `buffs`: estados temporários e a interface `Buff`.
+- `condicoes`: tipos e implementação das condições.
+- `imediatos`: dano, cura, compra de cartas e recuperação.
+- `aplicadores`: efeitos que criam buffs e condições.
+
+Ao cadastrar uma carta, é necessário importar as classes dos subpacotes usados. Por exemplo:
 
 ```java
 import core.efeitos.imediatos.EfeitoDano;
@@ -102,3 +114,5 @@ import core.efeitos.aplicadores.EfeitoBuffCA;
 import core.efeitos.buffs.BuffAtributo;
 import core.efeitos.aplicadores.EfeitoAplicarBuff;
 ```
+
+O import `core.efeitos.*` não inclui automaticamente os subpacotes.

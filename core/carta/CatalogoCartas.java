@@ -16,52 +16,6 @@ import core.stats.Atributo;
 
 public class CatalogoCartas {
 
-    /* O como cadastrar foi feito por IA pra melhorar o entendimento, as descrições tbm
-     * COMO CADASTRAR UMA CARTA
-     *
-     * 1. Declare public static final Carta NOME_DA_CARTA.
-     * 2. new Carta.Builder(id, nome, tipoCarta, custoPA):
-     *    - id: identificador único (não reutilize IDs existentes).
-     *    - nome: texto exibido ao jogador.
-     *    - tipoCarta: ARMA, TECNICA, MAGIA, ITEM ou EVENTO.
-     *    - custoPA: pontos de ação necessários.
-     * 3. .descricao("..."): explica a função da carta ao jogador.
-     *    A descrição não executa regras; os efeitos fazem isso.
-     * 4. .atributo(Atributo.X): atributo usado na resolução e, conforme
-     *    o construtor do efeito, no dano ou na cura. Pode ser omitido
-     *    quando não for necessário.
-     * 5. .alvo(TipoAlvo.X): INIMIGO, ALIADO ou SI_MESMO.
-     * 6. .resolucao(TipoResolucao.X):
-     *    ATAQUE = teste contra CA; AUTOMATICA = sem teste de sucesso;
-     *    SALVAGUARDA = o alvo realiza um teste para resistir.
-     * 7. .efeito(new Efeito...): adicione os efeitos na ordem desejada.
-     *    Uma carta pode ter vários efeitos.
-     * 8. .build(): finaliza a construção da carta.
-     *
-     * PRINCIPAIS CONSTRUTORES DE EFEITOS
-     * Dados(quantidade, lados): Dados(2, 8) representa 2d8.
-     * EfeitoDano(dados, tipo): usa o modificador do atributo da carta.
-     * EfeitoDano(dados, tipo, atributo): usa o atributo informado;
-     *    null significa sem modificador no dano, não no teste de ataque.
-     * EfeitoDano(dados, tipo, atributo, ataques): número de ataques.
-     *    Um quinto argumento Dados adiciona dados ao dano de cada acerto.
-     * EfeitoDanoArea(dados, tipo, atributoSalvaguarda): metade do dano
-     *    se o alvo resistir. O catálogo atual seleciona um inimigo.
-     * EfeitoCura(dados): usa o atributo da carta, se houver.
-     * EfeitoCura(dados, atributo, bonusFixo, somaNivel): atributo null
-     *    usa o da carta; somaNivel true soma o nível do herói usuário.
-     * EfeitoBuffCA(valor, turnos): bônus de CA aplicado ao alvo.
-     * EfeitoDanoExtra(dados, tipo, usos, turnos): dano extra temporário.
-     * EfeitoBuff(tipo, valor, consumivel, noUsuario, turnos):
-     *    consumivel true = condição de um uso;
-     *    noUsuario true = aplica em quem joga; false = aplica no alvo.
-     *    A sobrecarga com atributo após valor soma seu modificador.
-     *
-     * IMPORTANTE: mantenha os IDs e nomes das constantes existentes.
-     * Cadastre novas cartas na categoria correspondente e use um ID livre.
-     * A quantidade de cópias é definida no deck, não neste catálogo.
-     */
-
     // ============================================================
     // ARMAS (8 cartas)
     // ============================================================

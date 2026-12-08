@@ -36,7 +36,7 @@ public abstract class Heroi extends Ator {
     protected final Deck deck = new Deck();
     protected final Mao mao = new Mao();
     protected final Cemiterio cemiterio = new Cemiterio();
-    // MESCLA: recompensas de eventos são temporárias; não aumentam o deck permanente.
+    // recompensas de eventos são temporárias; não aumentam o deck permanente.
     private final List<Carta> recompensasNaMao = new ArrayList<>();
     private final Deque<Carta> recompensasPendentes = new ArrayDeque<>();
     private int pa = PA_INICIAL;
@@ -119,7 +119,7 @@ public abstract class Heroi extends Ator {
         mao.comprar(deck, CARTAS_MAO_INICIAL);
     }
 
-    // MESCLA: ciclo do ator antes dos recursos.
+    //  ciclo do ator antes dos recursos.
 
     // Processa Ator primeiro; se sobreviver, recupera PA (exceto no primeiro turno), entrega recompensas e
     // completa a mão.
@@ -160,7 +160,7 @@ public abstract class Heroi extends Ator {
         boolean temporaria = recompensasNaMao.remove(carta);
         core.combate.ResolvedorAcao.resolver(this, alvo, carta);
 
-        // MESCLA: regra da base/GDD: nenhuma carta volta automaticamente.
+        //  regra da base/GDD: nenhuma carta volta automaticamente.
         if (!temporaria)
             cemiterio.adicionar(carta);
     }

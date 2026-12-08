@@ -33,7 +33,7 @@ public final class Mago extends Jogador {
         deck.adicionar(CatalogoCartas.ESTUDO_ARCANO, 2);
         deck.adicionar(CatalogoCartas.PROCURAR_NA_MOCHILA, 2);
         // Habilidades (2)
-        // MESCLA: inclui Concentração da versão atual no deck.
+        //  inclui Concentração da versão atual no deck.
         deck.adicionar(CatalogoCartas.RELEMBRAR, 1);
         deck.adicionar(CatalogoCartas.CONCENTRACAO, 1);
         // Itens (4)

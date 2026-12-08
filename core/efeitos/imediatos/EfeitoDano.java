@@ -44,7 +44,7 @@ public class EfeitoDano implements Efeito {
         aplicarAcerto(usuario, alvo, carta, false, 0);
         usuario.aplicarDanoExtra(alvo, false);
     }
-    // MESCLA: resolvedor rola acerto; efeito calcula apenas dano de um acerto.
+    //  resolvedor rola acerto; efeito calcula apenas dano de um acerto.
     public void aplicarAcerto(Ator usuario, Ator alvo, Carta carta, boolean critico, int bonusMagia) {
         int dano = dados.rolar() + (critico ? dados.rolar() : 0) + bonusMagia;
         if (dadosExtra != null) dano += dadosExtra.rolar() + (critico ? dadosExtra.rolar() : 0);

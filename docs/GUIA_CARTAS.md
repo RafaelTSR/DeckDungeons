@@ -1,46 +1,68 @@
-# 2 — Cartas, mão e cemitério
+# Cartas, deck, mão e cemitério
 
-## Carta e Builder
+As cartas representam as ações que os heróis podem realizar durante o combate. Cada herói possui seu próprio deck, mas as definições das cartas ficam no catálogo.
 
-`Carta` guarda dados fixos. `Builder` é a prancheta: `.atributo`, `.descricao`, `.alvo`, `.resolucao` substituem campos; `.efeito` adiciona à lista. `return this` permite encadear métodos. `build` cria a carta; alvo e resolução não podem ser null. O atributo é opcional. A descrição começa vazia. A lista de efeitos é protegida por List.copyOf.
+## Carta.java e Builder
 
-`CatalogoCartas` contém 38 definições, com IDs preservados. `Deck.adicionar(carta, 3)` insere três referências à mesma definição, não três buffs. Cada deck é uma lista separada. Estados mutáveis são criados no momento da aplicação do efeito.
+A classe `Carta` guarda as informações de uma carta, como seu nome, custo em PA, atributo, descrição, alvo e efeitos.
 
-| Enum | Para que serve |
+O `Builder` permite configurar uma carta aos poucos. Métodos como `.atributo()`, `.alvo()` e `.resolucao()` definem suas características, enquanto `.efeito()` acrescenta um efeito. O método `.build()` cria a carta. Como os métodos retornam `this`, podemos encadear as chamadas.
+
+O `CatalogoCartas` reúne as definições das cartas. Quando usamos `deck.adicionar(carta, 3)`, colocamos três referências da mesma carta no deck. Os efeitos temporários de cada personagem são criados separadamente durante o combate.
+
+| Enum | Função |
 |---|---|
-| TipoCarta | ARMA, ITEM, TECNICA, MAGIA, EVENTO |
-| TipoAlvo | SI_MESMO, INIMIGO, ALIADO (inclui o próprio usuário) |
-| TipoResolucao | AUTOMATICA, ATAQUE, SALVAGUARDA |
-| TipoDano | Identifica a natureza do dano; não significa resistência implementada |
+| `TipoCarta` | Classifica a carta como arma, item, técnica, magia ou evento. |
+| `TipoAlvo` | Indica se a carta pode ser usada no próprio usuário, em um aliado ou em um inimigo. |
+| `TipoResolucao` | Define se a ação é automática, um ataque ou uma salvaguarda. |
+| `TipoDano` | Identifica o tipo de dano causado. |
 
-### Ataque e salvaguarda
+O tipo `ALIADO` também permite que o personagem seja alvo da própria carta.
 
-O campo resolução aceita um valor por carta. Atualmente ResolvedorAcao trata ATAQUE de forma especial e delega as outras resoluções aos efeitos. EfeitoDanoArea realiza a salvaguarda: CD = 8 + modificador do atributo da carta no usuário. O alvo rola d20 + modificador do atributo passado ao EfeitoDanoArea; se ele possui essa salvaguarda cadastrada, rola com vantagem. Sucesso reduz o dano pela metade (divisão inteira). 1/20 naturais são especiais em ataque, não na salvaguarda.
+## Ataques e salvaguardas
 
-Mãos Flamejantes: INT do Mago determina CD; DES do alvo determina defesa. Uma carta futura pode ter ataque e efeito secundário com salvaguarda mantendo ATAQUE como resolução principal. O efeito secundário precisa implementar o teste; não é suficiente adicionar outro `.resolucao`, pois isso sobrescreve o primeiro. Golpe Atordoante atual não aplica atordoamento.
+Uma carta de ataque precisa passar por um teste de acerto. O `ResolvedorAcao` compara o D20 mais o modificador do atacante com a CA do alvo.
 
-## Deck, Mao, Cemiterio
+Na salvaguarda, quem realiza o teste é o alvo. A dificuldade é calculada com 8 mais o modificador do atributo da carta. O alvo rola o D20 e soma o modificador do atributo usado para se defender. Caso tenha vantagem naquela salvaguarda, utiliza o maior resultado de dois D20.
 
-Deck tem capacidade 30. `comprar` sorteia uma posição (dado de 1 a N, menos 1 para índice Java) e remove. `devolver` recoloca explicitamente uma carta, lança exceção se cheio. Não há reciclagem automática.
+Por exemplo, em Mãos Flamejantes, a Inteligência do Mago define a dificuldade e a Destreza do alvo é usada na defesa. Se o alvo passar no teste, recebe metade do dano. Essa regra é aplicada pelo `EfeitoDanoArea`, que atualmente trabalha com um alvo por vez.
 
-Mao tem limite 7. `completar(deck)` preenche os espaços disponíveis enquanto houver cartas. `comprar(deck)` tenta comprar uma e retorna boolean; `comprar(deck, quantidade)` repete até atingir quantidade ou não poder comprar. `adicionar(carta)` recebe uma carta externa, por exemplo recompensa, sem mexer no deck. `usar(carta)` remove uma ocorrência. `get` acessa índice, `tamanho` conta, `estaVazia` verifica. `getCartas` dá lista não modificável.
+## Deck.java
 
-`retirarTodas` na mão copia a lista com `List.copyOf`, limpa a original e retorna a cópia. No cemitério cria ArrayList e limpa a original. A diferença é que a cópia do cemitério é modificável; nenhuma das duas clona objetos Carta. Heroi.devolverTudoAoBaralho usa ambos para restaurar o deck após o boss.
+O deck comporta 30 cartas. O método `comprar()` sorteia uma posição e remove a carta escolhida. O método `devolver()` coloca uma carta de volta no deck, respeitando sua capacidade.
 
-Cemitério é a pilha de cartas usadas. `adicionar` armazena; `sortear()` remove uma aleatória; `sortear(tipo)` filtra candidatas e retira uma do tipo pedido; `retirarTodas` transfere tudo; `tamanho` e `getCartas` consultam. As cartas permanentes usadas vão ao cemitério inclusive quando erram. Recompensas temporárias são exceção. Descanso curto devolve até 6; Relembrar devolve uma magia; fim do andar recupera tudo. Ataque de reserva é fora do deck.
+Quando o deck fica vazio, ele não é preenchido automaticamente com as cartas do cemitério.
 
-### Exemplo de turno com limite 7
+## Mao.java
+
+A mão contém as cartas que estão disponíveis para o jogador naquele momento. Seu limite é de 7 cartas.
+
+| Método | Função |
+|---|---|
+| `completar(deck)` | Compra cartas até preencher a mão ou acabar o deck. |
+| `comprar(deck)` | Tenta comprar uma carta. |
+| `comprar(deck, quantidade)` | Tenta comprar a quantidade informada. |
+| `adicionar(carta)` | Coloca uma carta diretamente na mão. |
+| `usar(carta)` | Remove uma ocorrência da carta usada. |
+| `retirarTodas()` | Retira todas as cartas da mão e devolve uma lista com elas. |
+| `getCartas()` | Permite consultar as cartas da mão. |
+
+## Cemiterio.java
+
+O cemitério guarda as cartas permanentes que já foram usadas, mesmo quando um ataque erra. O método `sortear()` retira uma carta aleatória, e também existe uma versão que permite escolher o tipo da carta.
+
+Algumas ações recuperam cartas do cemitério. O descanso curto recupera até seis cartas, Relembrar recupera uma magia e o fim do andar recupera todas as cartas permanentes. Recompensas temporárias e o ataque de reserva não entram no cemitério.
+
+### Exemplo de uma partida
 
 | Momento | Deck | Mão | Cemitério |
 |---|---:|---:|---:|
-| Após completar primeiro turno | 23 | 7 | 0 |
-| Usa três | 23 | 4 | 3 |
-| Próximo início de turno | 20 | 7 | 3 |
-
-A compra inicial de Heroi continua em 5 antes da complementação do primeiro turno. Não foi alterada nesta revisão.
+| Primeiro turno com a mão completa | 23 | 7 | 0 |
+| Depois de usar três cartas | 23 | 4 | 3 |
+| Início do próximo turno | 20 | 7 | 3 |
 
 ## DescricaoCarta.java
 
-É uma classe de apresentação estática. `mod` formata o modificador atual com sinal e nome do atributo. `descrever` concatena alvo, resolução, teste de acerto (se ATAQUE), e os textos dos efeitos. `stream().map(...)` transforma cada efeito em uma String, `Collectors.joining("; ")` une todas. Não executa `aplicar` e não rola dados. O método padrão Efeito.descrever devolve o nome da classe quando não sobrescrito.
+Essa classe monta o texto que explica o funcionamento de uma carta. O método `descrever()` mostra informações como alvo, resolução, modificadores e efeitos, levando em conta os atributos do personagem que vai utilizá-la.
 
-O atributo `Carta.descricao` é outro conceito: texto fixo escrito no catálogo. Atualmente Combate.mostrarSituacao chama DescricaoCarta.descrever, não getDescricao. Portanto, as descrições cadastradas ainda não são exibidas pelo terminal. Isso foi preservado; em uma alteração funcional futura, basta decidir como combinar ambos os textos na apresentação.
+Ela apenas gera texto. Não realiza rolagens de dados, não aplica efeitos e não modifica o personagem. Existe também a descrição fixa cadastrada na própria classe `Carta`.

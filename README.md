@@ -1,37 +1,47 @@
-# ProjetoGame / Deck Dungeons — versão mesclada
+# Deck Dungeons
 
-Roguelike de cartas e dados em Java, para dois jogadores no console. Esta versão une o núcleo atual do GitHub (`ProjetoGame.zip`) ao combate e demais sistemas de `DeckDungeonsVini.zip`.
+Deck Dungeons é um jogo de cartas e dados desenvolvido em Java. O jogo mistura a ideia de montar uma equipe e usar cartas em combate, como em Slay the Spire, com os atributos e as rolagens de dados de Dungeons & Dragons.
 
-## Executar
+O objetivo é escolher dois aventureiros e sobreviver às salas da torre até chegar ao chefe. Cada personagem tem suas próprias cartas, atributos e habilidades.
 
-Requer JDK 17 ou superior. Compilado e testado com JDK 21, usando `--release 17`. Não precisa de bibliotecas externas. Abra a pasta que contém `core/` e `jogo/` no VS Code e execute `core/Main.java`, ou use um dos comandos abaixo.
+## Como jogar no Windows
 
-Windows PowerShell:
+Para executar a versão com interface gráfica, é necessário ter o JDK 25 instalado e o JavaFX SDK compatível com o Windows. Se o SDK já estiver no repositório, não é necessário baixá-lo novamente.
 
-```powershell
-javac --release 17 -encoding UTF-8 -d out (Get-ChildItem core,jogo,testes -Recurse -Filter *.java | ForEach-Object FullName)
-java -cp out core.Main
-```
+1. Baixe ou clone o repositório.
+2. Confira se a pasta `javafx-sdk` está na raiz do projeto e contém a pasta `lib`.
+3. Caso o SDK não esteja incluído, baixe a versão compatível em https://gluonhq.com/products/javafx/ e extraia nessa pasta.
+4. Execute o arquivo `run-fx.bat`.
 
-Linux/macOS:
+O script compila o código e abre o jogo. Não é necessário instalar o VS Code para jogar. Para conferir a instalação do Java, use `java -version` e `javac -version` no terminal.
 
-```bash
-javac --release 17 -encoding UTF-8 -d out $(find core jogo testes -name '*.java')
-java -cp out core.Main
-```
+Também existe a versão de terminal, que pode ser executada pelo `run.bat` no Windows ou pelo `bash run.sh` no Linux/macOS, quando esses scripts estiverem disponíveis.
 
-Scripts: `run.bat` (Windows), `bash run.sh` (Linux/macOS). Aceitam os argumentos do Main. Ex.: `bash run.sh 8` inicia na sala 8; `bash run.sh --auto` testa uma partida automática com Guerreiro e Clérigo. `java -cp out testes.TesteMescla` executa as verificações com semente fixa.
+## Regras básicas
 
-## Regras nesta versão
+- Escolha dois personagens entre Guerreiro, Mago e Clérigo.
+- Cada herói possui um deck de 30 cartas e uma mão de até 7 cartas.
+- Os heróis começam com 5 pontos de ação (PA), recebem mais 5 nos turnos seguintes e podem guardar até 10.
+- As cartas usadas vão para o cemitério e não voltam automaticamente ao deck.
+- Para acertar um ataque, é feita uma rolagem de D20 somada ao modificador do atributo da carta, comparada com a classe de armadura (CA) do alvo.
+- Um 20 natural é um acerto crítico e um 1 natural é um erro automático nos testes de ataque.
+- Existem cartas de dano, cura, proteção e outros efeitos temporários.
+- A ordem dos turnos depende da Destreza, com uma rolagem de D20 em caso de empate.
+- O primeiro andar tem 10 salas, incluindo combates, um evento de armadilhas e o chefe final.
 
-- Dois personagens distintos; três opções. Cada herói tem 30 cartas permanentes e mão de até 5. Completa a mão no início do turno.
-- 5 PA iniciais, +5 nos turnos seguintes, teto 10. Carta jogada vai ao cemitério, inclusive arma. Compra de cartas, descanso e Relembrar são exceções explícitas à circulação normal.
-- Ataques: d20 + modificador da carta contra CA. 20 natural acerta e dobra dados, 1 natural erra. Salvaguarda: d20 + modificador do alvo contra CD 8 + modificador de quem usa; dano pela metade quando resiste nas duas cartas existentes de área. Sem proficiência numérica nesta versão. Salvaguardas favorecidas de Vini dão vantagem.
-- Iniciativa por valor de Destreza, desempate por d20, fixa por batalha.
-- Buffs comuns avançam no fim do turno de quem os recebeu, sem descontar no próprio turno de aplicação ou renovação. Dano contínuo age e desconta no início. Mesma carta/tipo renova duração sem acumular. Condições com usos podem expirar antes. O console mostra os contadores. Buffs não atravessam batalhas.
-- Sala 5: descanso; sala 8: evento; sala 10: boss. Um andar implementado. Ataque de reserva provisório quando mão e deck estão vazios.
+## Interface e áudio
 
-Veja [MESCLA.md](MESCLA.md) para conflitos, escolhas de integração e limitações; [ARQUITETURA.md](ARQUITETURA.md) para a estrutura atual. O GDD original foi preservado como referência histórica, não atualizado silenciosamente. Os READMEs originais estão em `docs/`.
+A versão gráfica utiliza JavaFX. É possível escolher os personagens, consultar as cartas, selecionar alvos e acompanhar o histórico do combate pela janela do jogo.
+
+As músicas ficam em `assets/sons` e os efeitos sonoros em `assets/efeitos`. O `GerenciadorAudio` é responsável por reproduzir esses arquivos.
+
+## Documentação
+
+- [Arquitetura](ARQUITETURA.md): organização dos pacotes e classes.
+- [Atores](GUIA_ATORES.md): personagens, inimigos e atributos.
+- [Cartas](GUIA_CARTAS.md): funcionamento do deck, mão e cemitério.
+- [Efeitos e buffs](GUIA_EFEITOS_E_BUFFS.md): dano, cura e efeitos temporários.
+- [Combate e progressão](GUIA_COMBATE_E_PROGRESSAO.md): turnos, dados e salas.
 
 ## Autores
 

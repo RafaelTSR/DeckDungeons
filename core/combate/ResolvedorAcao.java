@@ -12,7 +12,7 @@ import core.efeitos.imediatos.EfeitoDano;
 // ADICIONADO COM IA: permite notificar a interface.
 import java.util.function.Consumer;
 
-// MESCLA: valida alvo, resolve a rolagem e só então aplica efeitos.
+//  valida alvo, resolve a rolagem e só então aplica efeitos.
 public final class ResolvedorAcao {
 
     private ResolvedorAcao() {}

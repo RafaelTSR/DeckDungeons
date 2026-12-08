@@ -11,12 +11,11 @@ import core.efeitos.condicoes.TipoCondicao;
 import core.stats.Atributo;
 import core.stats.Atributos;
 
-/**
- * Base de heróis e inimigos: controla vida, atributos, CA, buffs e pontuação. Não controla a mão nem os PA.
- */
+
+// Base de heróis e inimigos: controla vida, atributos, CA, buffs e pontuação. Não controla a mão nem os PA.
+
 public abstract class Ator {
 
-    // ALTERAÇÃO: protege o estado contra alterações diretas pelas subclasses.
     private final String nome;
     private int vida;
     private int vidaMaxima;
@@ -25,7 +24,7 @@ public abstract class Ator {
     // Buffs vivos neste ator (estado atual, muda durante a batalha)
     private final List<Buff> buffs = new ArrayList<>();
 
-    // ALTERAÇÃO: identifica buffs de uma mesma carta e os presentes no início do turno.
+    // : identifica buffs de uma mesma carta e os presentes no início do turno.
     // IdentityHashMap distingue instâncias por referência (==), não por equals().
     // A chave textual identifica efeitos equivalentes da mesma carta.
     private final java.util.Map<Buff, String> fontesBuff = new java.util.IdentityHashMap<>();
@@ -50,7 +49,7 @@ public abstract class Ator {
         fontesBuff.put(buff, chave);
     }
 
-    // MESCLA: salvaguardas e pontuação da versão Vini.
+
     private final List<Atributo> salvaguardas = new ArrayList<>();
     private int danoCausado, curaFeita;
 
@@ -90,7 +89,7 @@ public abstract class Ator {
     }
 
     public Ator(String nome, int vida, Atributos atributos) {
-        // ALTERAÇÃO: impede a criação de atores com estado inicial inválido.
+        // impede a criação de atores com estado inicial inválido.
         if (vida <= 0)
             throw new IllegalArgumentException("Vida inicial deve ser positiva");
         this.nome = Objects.requireNonNull(nome, "nome");
@@ -107,7 +106,7 @@ public abstract class Ator {
     public int getCA() {
         int ca = getCABase();
         for (Buff b : buffs) {
-            // ALTERAÇÃO: somente buffs ativos contribuem para a CA.
+            // somente buffs ativos contribuem para a CA.
             if (b.ativo())
                 ca += b.bonusCA();
         }
@@ -115,21 +114,21 @@ public abstract class Ator {
     }
 
     public void receberDano(int dano) {
-        // ALTERAÇÃO: dano negativo não recupera vida.
+        //  dano negativo não recupera vida.
         vida = Math.max(0, vida - Math.max(0, dano));
     }
 
     // Ponto único onde a afinidade (resistência/vulnerabilidade) vai morar
     public void receberDano(int dano, TipoDano tipo) {
-        // TODO: aplicar afinidade do alvo ao tipo de dano
+        // aplicar afinidade do alvo ao tipo de dano
         receberDano(dano);
     }
 
     // Limita a cura à vida máxima e não revive um ator caído.
     public void curar(int quantidade) {
-        // ALTERAÇÃO: cura negativa não causa dano; evita estouro na soma.
+        // cura negativa não causa dano; evita estouro na soma.
         if (!estaVivo())
-            return; // MESCLA: só restauração explícita revive.
+            return; // só restauração explícita revive.
         int cura = Math.min(Math.max(0, quantidade), vidaMaxima - vida);
         vida += cura;
     }
@@ -139,7 +138,7 @@ public abstract class Ator {
     // Adiciona um estado temporário. Na sobrecarga com Carta, identifica a fonte pelo ID, classe e tipo de
     // condição; renova um buff equivalente em vez de somar o bônus.
     public void adicionarBuff(Buff buff) {
-        // ALTERAÇÃO: não aplica buffs nulos, expirados ou a mesma instância duas vezes.
+        // não aplica buffs nulos, expirados ou a mesma instância duas vezes.
         Objects.requireNonNull(buff, "buff");
         if (!buff.ativo() || buffs.stream().anyMatch(b -> b == buff))
             return;
@@ -154,14 +153,14 @@ public abstract class Ator {
         buffsDoInicio.clear();
         buffsDoInicio.addAll(buffs);
         for (Buff b : List.copyOf(buffs)) {
-            // ALTERAÇÃO: buffs já gastos não executam novos ganchos.
+            //  buffs já gastos não executam novos ganchos.
             if (b.ativo() && estaVivo())
                 b.aoIniciarTurno(this);
         }
         removerBuffsExpirados();
     }
 
-    // ALTERAÇÃO: só desconta buffs que já existiam no início deste turno.
+    //  só desconta buffs que já existiam no início deste turno.
 
     // Desconta apenas os buffs presentes no início do turno e que não foram renovados durante ele.
     public void finalizarTurno() {
@@ -207,7 +206,7 @@ public abstract class Ator {
         return danoCausado + curaFeita;
     }
 
-    // MESCLA: condições também são buffs; uma única lista e ciclo de vida.
+    //  condições também são buffs; uma única lista e ciclo de vida.
 
     // Filtra a lista única de buffs: isInstance verifica o tipo, cast converte para Condicao e ativo exclui
     // expirados.

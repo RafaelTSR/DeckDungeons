@@ -1,37 +1,49 @@
-# Arquitetura — versão mesclada
+# Organização do projeto
 
-```
+O código do Deck Dungeons está dividido em pacotes. Cada pacote reúne classes relacionadas a uma parte do jogo, como personagens, cartas ou combate.
+
+## Estrutura das pastas
+
+```text
 core/
-  Main.java
-  atores/          Ator, Heroi, Jogador, aventureiros/, inimigos/
-  carta/           Carta, CatalogoCartas, Deck, Mao, Cemiterio, enums
-  combate/         Combate, Iniciativa, ResolvedorAcao, CatalogoReserva
-  dado/            Dados, Teste, Resultado, ModoRolagem
-  efeitos/         Interface Efeito
-    buffs/         Interface Buff e estados temporários
-    condicoes/     Condicao e TipoCondicao
-    imediatos/     Dano, cura, compra e recuperação
-    aplicadores/   Criação e aplicação de buffs
-  stats/           Atributo, Atributos
-  andar/           Andar, Sala, TipoSala, Bau, EventoArmadilhas
-  excecoes/        PAInsuficienteException, DeckVazioException (legada)
-  util/            Entrada, Ranking, Som
-jogo/              Jogo, DeckDungeons
-testes/            TesteMescla
+  atores/       Personagens e inimigos
+  carta/        Cartas, deck, mão e cemitério
+  combate/      Turnos, iniciativa e resolução de ações
+  dado/         Rolagens e testes
+  efeitos/      Dano, cura, buffs e condições
+  stats/        Atributos
+  andar/        Salas, eventos e baús
+  excecoes/     Exceções do jogo
+  util/         Entrada, ranking e som do terminal
+jogo/           Controle da partida no terminal
+ui/             Interface gráfica JavaFX
+assets/         Imagens e áudios
 ```
 
-## Hierarquia e responsabilidades
+## Personagens
 
-`Ator` guarda vida, atributos, buffs e pontuação. `Heroi` adiciona deck, mão, cemitério, PA, XP e estratégia. `Jogador extends Heroi` mantém o nome da superclasse exigido no trabalho acadêmico; Guerreiro, Mago e Clerigo herdam de Jogador. `Inimigo extends Ator` possui ataques próprios, CA base fixa e IA simples.
+A classe `Ator` é a base dos personagens que participam do combate. Ela guarda informações como vida, atributos e buffs. A classe `Heroi` herda de `Ator` e acrescenta o deck, a mão, o cemitério, os pontos de ação e a experiência.
 
-`Carta` é a definição compartilhada (Builder, efeitos imutáveis, alvo e resolução obrigatórios). `TipoCarta` classifica; `TipoAlvo` indica receptor; `TipoResolucao` determina a regra de sucesso. `ResolvedorAcao` valida alvo, faz rolagem dos ataques e executa efeitos. `EfeitoDanoArea` ainda resolve salvaguarda internamente, por compatibilidade com Vini. `AtaqueInimigo` usa o mesmo Teste de acerto, mas mantém sua implementação própria. A batalha possui apenas um loop principal (`Combate.iniciar`). `DeckDungeons` coordena salas, XP, restauração e pontuação.
+`Jogador` herda de `Heroi` e serve de base para Guerreiro, Mago e Clérigo. Já `Inimigo` herda diretamente de `Ator` e possui ataques próprios, sem precisar usar um deck.
 
-## Buffs e duração
+## Cartas e combate
 
-`Ator` possui uma única lista de `Buff`. `Condicao implements Buff` representa as condições vindas de Vini. Cartas armazenam a receita do efeito; o `new Buff...` acontece na aplicação, jamais em um objeto mutável do catálogo. `Combate.iniciarTurnoDe` chama `Ator.iniciarTurno`, inclusive nos inimigos; `Heroi.iniciarTurno` chama `super.iniciarTurno()` antes de PA/compra. Morte causada pelo buff impede ações. `removerBuffsExpirados()` desfaz o bônus através de `aoExpirar` uma só vez. `limparBuffs()` desfaz tudo ao fim da batalha.
+A classe `Carta` guarda os dados de uma carta, como nome, custo, atributo, tipo de alvo e efeitos. O `CatalogoCartas` reúne as cartas disponíveis no jogo.
 
-Buffs comuns descontam ao final do turno do portador, se estavam ativos no início e não foram renovados durante esse turno. Dano contínuo age e desconta no início. Reaplicar a mesma carta ao mesmo alvo renova a duração sem somar bônus ou restaurar usos de um buff ainda ativo. Cartas distintas podem acumular. Buffs consumíveis também expiram ao uso.
+O `ResolvedorAcao` verifica se o alvo é válido, realiza o teste de acerto quando necessário e aplica os efeitos. Os ataques dos inimigos também utilizam o sistema de testes, através de `AtaqueInimigo`.
 
-## Pendências
+Na versão de terminal, `Combate` controla os turnos e `DeckDungeons` organiza a passagem pelas salas, as recompensas e a progressão.
 
-Afinidades tipadas ainda não implementadas. Um inimigo por combate; área ainda representa salvaguarda de alvo único. O sistema de resolução de salvaguardas deve migrar para um contexto de ação ao expandir. Separação completa de regras e console (há System.out e som no core), balanceamento, progressão para mais andares, definição geral de acúmulo, novas cartas e JSON continuam pendentes. Ver decisões no MESCLA.md. A arquitetura anterior completa foi preservada em docs/ARQUITETURA-original.md.
+## Efeitos temporários
+
+Cada ator possui uma lista de buffs ativos. Quando uma carta aplica um buff, uma nova instância é criada para o personagem que vai recebê-lo. O ator controla a duração e remove os efeitos quando acabam.
+
+Os buffs comuns perdem duração ao final do turno do personagem que os possui. Já os efeitos de dano contínuo agem no início do turno. Ao terminar a batalha, os buffs são removidos.
+
+## Interface gráfica
+
+A pasta `ui` contém as classes JavaFX. `MainFX` abre a janela e a `TelaMenu` apresenta as opções iniciais. Existem telas para escolher os heróis, consultar as regras, jogar e visualizar o resultado.
+
+O `ControladorCombate` faz a ligação entre a tela de combate e as regras do jogo. Os componentes `AtorView`, `CartaView` e `MaoView` mostram os personagens e as cartas. O `GerenciadorAudio` cuida da música e dos efeitos sonoros.
+
+O núcleo ainda possui mensagens de console. A interface de combate aproveita essas mensagens para mostrar o histórico da partida.

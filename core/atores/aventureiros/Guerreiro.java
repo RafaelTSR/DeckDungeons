@@ -35,7 +35,7 @@ public final class Guerreiro extends Jogador {
         // Itens (2)
         deck.adicionar(CatalogoCartas.POCAO_DE_CURA, 2);
         // Habilidades (4)
-        // MESCLA: inclui a Postura Defensiva da versão atual sem exceder 30.
+        //  inclui a Postura Defensiva da versão atual sem exceder 30.
         deck.adicionar(CatalogoCartas.PROTETOR, 1);
         deck.adicionar(CatalogoCartas.POSTURA_DEFENSIVA, 1);
         deck.adicionar(CatalogoCartas.RECUPERAR_FOLEGO, 1);

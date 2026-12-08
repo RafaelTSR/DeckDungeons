@@ -19,7 +19,7 @@ public class EfeitoBuffCA implements Efeito {
 
     @Override
     public void aplicar(Ator usuario, Ator alvo, Carta carta) {
-        // MESCLA: ResolvedorAcao já determina o alvo correto.
+        //  ResolvedorAcao já determina o alvo correto.
         alvo.adicionarBuff(new BuffCA(valor, turnos), carta);
     }
     // ALTERAÇÃO: descrição para o terminal, sem rolar dados.

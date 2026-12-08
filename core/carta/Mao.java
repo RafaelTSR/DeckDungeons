@@ -14,7 +14,7 @@ public class Mao {
         }
     }
 
-    // MESCLA: compras adicionais respeitam o limite de cinco.
+    //  compras adicionais respeitam o limite de cinco.
     public boolean comprar(Deck deck) { 
         if (mao.size() >= LIMITE || deck.estaVazio()) return false; 
         return adicionar(deck.comprar()); 
