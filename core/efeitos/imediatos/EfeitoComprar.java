@@ -20,6 +20,6 @@ public class EfeitoComprar implements Efeito {
             jogador.comprarCartas(quantidade);
         }
     }
-    // ALTERAÇÃO: descrição para o terminal, sem rolar dados.
+    //  descrição para o terminal, sem rolar dados.
     @Override public String descrever(Ator usuario, Carta carta) { return "Compra até " + quantidade + " cartas (limite da mão)"; }
 }

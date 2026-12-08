@@ -47,6 +47,6 @@ public class EfeitoCura implements Efeito {
 
         System.out.println(usuario.getNome() + " usa " + carta.getNome() + ": " + alvo.getNome() + " recupera " + (alvo.getVida() - antes) + " PV (" + alvo.getVida() + "/" + alvo.getVidaMaxima() + ")");
     }
-    // ALTERAÇÃO: descrição para o terminal, sem rolar dados.
+    //  descrição para o terminal, sem rolar dados.
     @Override public String descrever(Ator usuario, Carta carta) { return "Cura: " + dado + (bonusFixo != 0 ? String.format(" %+d",bonusFixo) : "") + core.carta.DescricaoCarta.mod(usuario, atributo != null ? atributo : carta.getAtributo()) + (somaNivel && usuario instanceof Heroi h ? " + nível (" + h.getNivel() + ")" : ""); }
 }

@@ -133,7 +133,7 @@ public class CatalogoCartas {
                     .atributo(Atributo.FORCA)
                     .alvo(TipoAlvo.INIMIGO)
                     .resolucao(TipoResolucao.ATAQUE)
-                    // TODO: implementar vantagem no próximo ataque.
+                    // IMPLEMENTAR: implementar vantagem no próximo ataque.
                     .efeito(new EfeitoDano(new Dados(1, 8), TipoDano.CONTUNDENTE))
                     .build();
 
@@ -143,7 +143,7 @@ public class CatalogoCartas {
                     .atributo(Atributo.FORCA)
                     .alvo(TipoAlvo.INIMIGO)
                     .resolucao(TipoResolucao.ATAQUE)
-                    // TODO: implementar atordoamento.
+                    // IMPLEMENTAR: implementar atordoamento.
                     .efeito(new EfeitoDano(new Dados(1, 6), TipoDano.CONTUNDENTE))
                     .build();
 

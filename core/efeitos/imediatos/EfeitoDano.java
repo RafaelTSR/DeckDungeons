@@ -63,6 +63,6 @@ public class EfeitoDano implements Efeito {
     public TipoDano getTipoDano() { 
         return tipoDano; 
     }
-    // ALTERAÇÃO: descrição para o terminal, sem rolar dados.
+    //  descrição para o terminal, sem rolar dados.
     @Override public String descrever(Ator usuario, Carta carta) { Atributo a = usarAtributoCarta ? carta.getAtributo() : atributo; return "Dano: " + (ataques > 1 ? ataques + " ataques de " : "") + dados + (dadosExtra != null ? " + " + dadosExtra : "") + core.carta.DescricaoCarta.mod(usuario,a) + " | TipoDano: " + tipoDano; }
 }

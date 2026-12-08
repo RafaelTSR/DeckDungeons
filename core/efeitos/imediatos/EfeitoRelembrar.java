@@ -13,6 +13,6 @@ public class EfeitoRelembrar implements Efeito {
             ((Heroi) usuario).relembrarMagia();
         }
     }
-    // ALTERAÇÃO: descrição para o terminal, sem rolar dados.
+    //  descrição para o terminal, sem rolar dados.
     @Override public String descrever(Ator usuario, Carta carta) { return "Recupera uma magia usada para o deck"; }
 }

@@ -120,7 +120,7 @@ public abstract class Ator {
     }
 
     public void receberDano(int dano, TipoDano tipo) {
-        // TODO: aplicar afinidade do alvo ao tipo de dano
+        // IMPLEMENTAR: aplicar afinidade do alvo ao tipo de dano
         receberDano(dano);
     }
 

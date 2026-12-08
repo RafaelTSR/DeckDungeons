@@ -1,7 +1,7 @@
 package core.carta;
 import core.atores.Ator;
 import core.stats.Atributo;
-// ALTERAÇÃO: apresentação derivada dos efeitos, sem executar ações ou rolar dados.
+//  apresentação derivada dos efeitos, sem executar ações ou rolar dados.
 public final class DescricaoCarta {
     private DescricaoCarta() {}
     public static String mod(Ator usuario, Atributo a) {

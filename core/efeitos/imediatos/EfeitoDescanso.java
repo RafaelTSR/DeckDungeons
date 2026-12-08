@@ -20,6 +20,6 @@ public class EfeitoDescanso implements Efeito {
             ((Heroi) ator).descansoCurto();
         }
     }
-    // ALTERAÇÃO: descrição para o terminal, sem rolar dados.
+    //  descrição para o terminal, sem rolar dados.
     @Override public String descrever(Ator usuario, Carta carta) { return "Descanso: cura 1/5 dos PV máximos (mín. 1) e recupera até 6 cartas, usuário e alvo"; }
 }

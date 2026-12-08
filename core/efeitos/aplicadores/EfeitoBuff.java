@@ -67,7 +67,7 @@ public class EfeitoBuff implements Efeito {
         System.out.println(usuario.getNome() + " usa " + carta.getNome() + " em " + receptor.getNome());
     }
     
-    // ALTERAÇÃO: descrição para o terminal, sem rolar dados.
+    //  descrição para o terminal, sem rolar dados.
     @Override
     public String descrever(Ator usuario, Carta carta) {
         int v = valor + (atributoDoValor != null ? usuario.getAtributos().modificador(atributoDoValor) : 0);

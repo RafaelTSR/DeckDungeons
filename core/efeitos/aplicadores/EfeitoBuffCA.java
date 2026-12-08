@@ -22,6 +22,6 @@ public class EfeitoBuffCA implements Efeito {
         //  ResolvedorAcao já determina o alvo correto.
         alvo.adicionarBuff(new BuffCA(valor, turnos), carta);
     }
-    // ALTERAÇÃO: descrição para o terminal, sem rolar dados.
+    //  descrição para o terminal, sem rolar dados.
     @Override public String descrever(Ator usuario, Carta carta) { return String.format("CA %+d | %d turnos",valor,turnos); }
 }

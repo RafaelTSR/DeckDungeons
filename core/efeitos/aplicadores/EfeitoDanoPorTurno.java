@@ -26,7 +26,7 @@ public class EfeitoDanoPorTurno implements Efeito {
     public void aplicar(Ator usuario, Ator alvo, Carta carta) {
         alvo.adicionarBuff(new BuffDanoPorTurno(dano, tipoDano, turnos, usuario), carta);
     }
-    // ALTERAÇÃO: descrição para o terminal, sem rolar dados.
+    //  descrição para o terminal, sem rolar dados.
     @Override public String descrever(Ator usuario, Carta carta) { 
         return "Dano contínuo: " + dano + " | TipoDano: " + tipoDano + " | " + turnos + " turnos"; }
 }

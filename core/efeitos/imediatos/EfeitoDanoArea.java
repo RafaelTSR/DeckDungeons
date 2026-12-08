@@ -43,6 +43,6 @@ public class EfeitoDanoArea implements Efeito {
         usuario.registrarDanoCausado(vidaAntes - alvo.getVida());
         System.out.println("  " + dano + " de dano " + tipoDano + " (" + alvo.getNome() + ": " + alvo.getVida() + "/" + alvo.getVidaMaxima() + " PV)");
     }
-    // ALTERAÇÃO: descrição para o terminal, sem rolar dados.
+    //  descrição para o terminal, sem rolar dados.
     @Override public String descrever(Ator usuario, Carta carta) { return "Dano: " + dados + " | TipoDano: " + tipoDano + " | Salvaguarda " + atributoSalvaguarda + " CD " + (8+usuario.getBonusAcerto(carta.getAtributo())) + " (metade se resistir)"; }
 }

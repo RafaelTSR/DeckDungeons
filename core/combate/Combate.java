@@ -68,7 +68,7 @@ public class Combate {
                 } else {
                     turnoDoInimigo();
                 }
-                // ALTERAÇÃO: cada portador encerra seu próprio turno uma vez.
+                //  cada portador encerra seu próprio turno uma vez.
                 ator.finalizarTurno();
             }
             rodada++;

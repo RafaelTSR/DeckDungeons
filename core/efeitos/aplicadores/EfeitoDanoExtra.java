@@ -38,7 +38,7 @@ public class EfeitoDanoExtra implements Efeito {
         // Cada aplicação tem seu próprio contador de usos.
         alvo.adicionarBuff(new BuffDanoExtra(dado, tipo, usos, turnos), carta);
     }
-    // ALTERAÇÃO: descrição para o terminal, sem rolar dados.
+    //  descrição para o terminal, sem rolar dados.
     @Override
     public String descrever(Ator usuario, Carta carta) {
         return "Dano extra: " + dado + " | TipoDano: " + tipo + " | " + usos + " uso(s)" + (turnos>0 ? " | até " + turnos + " turnos" : "");
