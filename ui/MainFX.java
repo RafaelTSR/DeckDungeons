@@ -1,8 +1,12 @@
+
 package ui;
 
 import javafx.application.Application;
 import javafx.stage.Stage;
+
+import core.combate.ResolvedorAcao;
 import ui.telas.TelaMenu;
+import ui.util.GerenciadorAudio;
 
 /* Refeita com IA */
 public class MainFX extends Application {
@@ -17,18 +21,32 @@ public class MainFX extends Application {
         // Configura a janela principal.
         janela.setTitle("Deck Dungeons");
 
-        // Define as dimensões mínimas da janela.
         janela.setMinWidth(1100);
         janela.setMinHeight(700);
-        // Áudio do terminal é bloqueante; não executar na thread gráfica.
+
+        // Desativa o áudio bloqueante da versão de terminal.
         core.util.Som.setAtivo(false);
 
-        // Cria o objeto responsável pelo menu.
-        TelaMenu menu = new TelaMenu(janela);
+        // ADICIONADO COM IA:
+        // Recebe os resultados de ataque e reproduz o som de erro.
+        ResolvedorAcao.setOuvinteRolagem(resultado -> {
+            if (!resultado.isSucesso()) {
+                GerenciadorAudio.tocarEfeito("erro.wav");
+            }
+        });
 
-        // Exibe a Scene construída pelo menu.
+        // Cria e exibe o menu principal.
+        TelaMenu menu = new TelaMenu(janela);
         janela.setScene(menu.criarCena());
 
         janela.show();
+    }
+
+    // ADICIONADO COM IA:
+    // Remove o ouvinte e libera os recursos sonoros.
+    @Override
+    public void stop() {
+        ResolvedorAcao.setOuvinteRolagem(null);
+        GerenciadorAudio.encerrar();
     }
 }

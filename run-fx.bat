@@ -13,7 +13,7 @@ if not exist "javafx-sdk\lib\javafx.controls.jar" (
 
 if not exist out-fx mkdir out-fx
 
-powershell -NoProfile -Command "$arquivos = Get-ChildItem -Path core,jogo,ui -Recurse -Filter *.java; javac --module-path 'javafx-sdk/lib' --add-modules javafx.controls,javafx.graphics -encoding UTF-8 -d out-fx $arquivos.FullName; exit $LASTEXITCODE"
+powershell -NoProfile -Command "$arquivos = Get-ChildItem -Path core,jogo,ui -Recurse -Filter *.java; javac --module-path 'javafx-sdk/lib' --add-modules javafx.controls,javafx.graphics,javafx.media -encoding UTF-8 -d out-fx $arquivos.FullName; exit $LASTEXITCODE"
 
 if errorlevel 1 (
     echo Erro durante a compilacao.
@@ -23,6 +23,6 @@ if errorlevel 1 (
 
 echo Iniciando Deck Dungeons...
 
-java --enable-native-access=javafx.graphics --module-path "javafx-sdk/lib" --add-modules javafx.controls,javafx.graphics -cp "out-fx;." ui.MainFX
+java --enable-native-access=javafx.graphics,javafx.media --module-path "javafx-sdk/lib" --add-modules javafx.controls,javafx.graphics,javafx.media -cp "out-fx;." ui.MainFX
 
 pause
